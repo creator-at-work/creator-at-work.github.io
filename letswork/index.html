@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Letswork: sell the week, not the search</title>
+<meta name="description" content="A homepage concept for Letswork by Jatin Bhatt.">
+<meta name="theme-color" content="#F3EDE2">
+<link rel="icon" href="/favicon.ico">
+<link rel="preload" href="/fonts/fraunces-roman.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Fraunces";src:url(/fonts/fraunces-roman.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(/fonts/fraunces-italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(/fonts/plexmono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(/fonts/plexmono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--paper:#F3EDE2;--paper-2:#FBF8F2;--ink:#1C1915;--ink-2:#3A342D;--muted:#5E564C;--rule:#D8CDBB;--grey:#A9A296;
+--accent:#A93E19;--pen:#C42A1C;--serif:"Fraunces","Iowan Old Style",Palatino,Georgia,serif;--mono:"Plex Mono",ui-monospace,Menlo,monospace;
+--ease:cubic-bezier(0.22,1,0.36,1)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.55;
+font-variation-settings:"SOFT" 50,"WONK" 0;-webkit-font-smoothing:antialiased;font-variant-emoji:text;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus,button:focus,input:focus{outline:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.top{max-width:1120px;margin:0 auto;padding:8px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.top a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-size:18px}
+.top span{font-family:var(--mono);font-size:14px;color:var(--muted)}
+main{max-width:1120px;margin:0 auto;padding:0 24px 64px;animation:rise .6s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){main{animation:none}*{transition:none!important}}
+.intro{max-width:680px;padding:48px 0 32px}
+.kicker{font-family:var(--mono);font-size:14px;color:var(--muted);margin:0 0 16px}
+h1{font-weight:360;font-size:clamp(36px,7vw,56px);line-height:1.05;letter-spacing:-0.01em;margin:0 0 24px;text-wrap:balance}
+h2{font-weight:400;font-size:28px;line-height:1.15;margin:0 0 16px;text-wrap:balance}
+p{margin:0 0 16px;text-wrap:pretty;max-width:34em}
+.lede{font-size:22px;line-height:1.45;color:var(--ink-2)}
+.note{font-family:var(--mono);font-size:14px;line-height:1.5;color:var(--muted);max-width:60ch}
+.pen{display:block;width:100%;height:16px;margin:64px 0 48px;color:var(--pen)}
+.build{display:grid;gap:32px;align-items:start}
+@media(min-width:960px){.build{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
+.build>*{min-width:0}
+.label{font-family:var(--mono);font-size:14px;color:var(--muted);margin:0 0 8px}
+.ba{display:grid;gap:32px;grid-template-columns:1fr}
+@media(min-width:720px){.ba{grid-template-columns:1fr 1fr;gap:48px}}
+.ba figure{margin:0;min-width:0}
+.ba img{display:block;width:100%;max-width:320px;height:auto;border-radius:24px;border:1px solid var(--rule)}
+.ba figcaption{margin-top:16px;max-width:36ch}
+.why{display:grid;gap:32px}
+@media(min-width:900px){.why{grid-template-columns:1fr 1fr;gap:64px}}
+.bars{margin:8px 0 0}
+.bar-row{margin:0 0 16px}
+.bar-row .t{font-family:var(--mono);font-size:14px;color:var(--muted);margin:0 0 4px}
+.bar{height:44px;display:flex;align-items:center;justify-content:flex-end;padding:0 12px;font-size:18px;color:var(--ink);transform-origin:left}
+.bar.a{background:#CFC7B8}
+.bar.b{background:var(--pen);color:#fff}
+.test p{max-width:34em}
+footer{max-width:1120px;margin:0 auto;padding:32px 24px 48px;border-top:1px solid var(--rule)}
+footer p{margin:0 0 8px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+.foot-links{display:flex;flex-wrap:wrap;gap:0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;font:inherit;font-size:16px;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn{appearance:none;font:inherit;font-size:18px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:2px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--paper-2);border:2px solid var(--ink);margin-top:-11px}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--paper-2);border:2px solid var(--ink)}
+.field{margin:0 0 16px}
+.field .row{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.field label{font-size:16px;color:var(--ink-2)}
+.field output{font-family:var(--mono);font-size:16px}
+.big{font-size:clamp(40px,8vw,64px);line-height:1;font-weight:340;letter-spacing:-0.02em}
+.sheet{background:var(--paper-2);border:1px solid var(--rule);border-radius:28px;padding:24px}
+@media(min-width:600px){.sheet{padding:32px}}
+.toast{font-family:var(--mono);font-size:14px;color:var(--muted);min-height:24px;margin:8px 0 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:-1px;padding:0}
+
+.lw{display:flex;flex-direction:column;gap:16px}
+.lw .label{margin:0}
+.lw-h{font-size:clamp(28px,5vw,36px);line-height:1.1;font-weight:380;margin:0;text-wrap:balance}
+.lw-sub{margin:0;color:var(--ink-2)}
+.lw-q{margin:8px 0 0;font-size:18px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(44px,1fr));gap:0}
+@media(max-width:599px){.sheet.lw{padding:24px 16px}}
+.week button,.week span{appearance:none;font:inherit;font-size:16px;min-height:44px;border:0;background:transparent;color:var(--ink);position:relative;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.week svg{position:absolute;inset:0;margin:auto;width:44px;height:44px;color:var(--pen);opacity:0;transform:scale(.8) rotate(-8deg);transition:opacity .25s,transform .35s var(--ease);pointer-events:none}
+.week [aria-pressed="true"] svg{opacity:1;transform:none}
+.week.static span.on{box-shadow:inset 0 0 0 2px var(--pen);border-radius:50%}
+.week.static{margin-top:16px}
+.lw-plan{border-top:1px solid var(--rule);padding-top:16px}
+.lw-tier{font-size:22px;margin:0 0 4px}
+.lw-meta{font-family:var(--mono);font-size:14px;color:var(--muted);margin:0}
+.mini{max-width:320px}
+</style></head>
+<body>
+<header class="top"><a href="/">Jatin Bhatt</a><span>for Letswork</span></header>
+<main>
+
+<section class="intro">
+<p class="kicker">A homepage concept for Letswork</p>
+<h1>Sell the week, not the search.</h1>
+<p class="lede">Letswork's homepage opens on a search form. But what people pay for is a habit: walk in, one tap, work. So I'd open on the habit.</p>
+</section>
+
+<section class="build">
+<div class="sheet lw" aria-label="Concept hero, interactive">
+<p class="label">Letswork, concept</p>
+<p class="lw-h" id="lwH">Work somewhere better, three days a week.</p>
+<p class="lw-sub">400+ cafés, hotels and coworking spaces. One tap to check in. No booking.</p>
+<p class="lw-q" id="lwQ">How many days a week do you work outside?</p>
+<div class="chips" role="group" aria-labelledby="lwQ" id="lwDays">
+<button class="chip" aria-pressed="false" data-n="1">1</button><button class="chip" aria-pressed="false" data-n="2">2</button><button class="chip" aria-pressed="true" data-n="3">3</button><button class="chip" aria-pressed="false" data-n="4">4</button><button class="chip" aria-pressed="false" data-n="5">5</button>
+</div>
+<div class="week" id="lwWeek" role="group" aria-label="Your days. Tap a day to change it."></div>
+<div class="lw-plan">
+<p class="lw-tier"><span id="lwTier">Silver</span> fits your week</p>
+<p class="lw-meta" id="lwMeta">Up to 16 check-ins a month, from AED 249</p>
+</div>
+<button class="btn" id="lwCta">Start your 7 free days</button>
+<p class="lw-meta" id="lwDaysLine"></p>
+<p class="toast" id="lwToast" aria-live="polite"></p>
+</div>
+<div>
+<p class="label">How it works</p>
+<h2>One question, then the plan picks itself.</h2>
+<p>Your pricing page already asks how many days a week someone works outside. I moved it to the first screen.</p>
+<p>One answer names the plan, gives the 7-day trial real days, and gives Work Streaks a target the member chose.</p>
+<p class="note">Tap a number, then tap days to move them. Plans, check-in limits and starting prices from letswork.io, November 2026. Check-ins a month are days a week times 4.3.</p>
+</div>
+</section>
+
+<svg class="pen" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 120 5, 240 11, 380 8 S 640 6, 760 9 S 920 7, 998 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+
+<section class="ba">
+<figure><img src="before.jpg" alt="Letswork's current mobile homepage: headline, a coworking dropdown, a city field and a search button" width="520" height="800" loading="lazy">
+<figcaption><p class="label">Today</p><p>A search form first. Good when you know where you're going, not when you're deciding whether to subscribe.</p></figcaption></figure>
+<figure><div class="mini sheet" aria-hidden="true"><p class="lw-h" style="font-size:28px">Work somewhere better, three days a week.</p><div class="week static"><span>M</span><span class="on">T</span><span>W</span><span class="on">T</span><span>F</span><span class="on">S</span><span>S</span></div><p class="lw-tier" style="font-size:18px;margin:16px 0 0">Silver fits your week</p></div>
+<figcaption><p class="label">Concept</p><p>The week first. The plan follows from it, and the trial already has a shape.</p></figcaption></figure>
+</section>
+
+<svg class="pen" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 120 5, 240 11, 380 8 S 640 6, 760 9 S 920 7, 998 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+
+<section class="why"><div>
+<p class="label">Where my view comes from</p>
+<h2>I've seen this move a number before.</h2>
+<p>I ran growth at Miracle of Mind, Isha Foundation's meditation app, over 3.5M users. With product and engineering, we redesigned a new user's first 72 hours. Part of it was asking for a 7, 14 or 21-day streak commitment right after the first session, at a time the user picked.</p>
+</div>
+<div class="bars" role="img" aria-label="Activation at Miracle of Mind went from 69% to 80%">
+<div class="bar-row"><p class="t">Activation, before</p><div class="bar a" style="width:69%">69%</div></div>
+<div class="bar-row"><p class="t">Activation, after</p><div class="bar b" style="width:80%">80%</div></div>
+<p class="note">90-day churn fell 17% too. These are my numbers, not yours: the method carries over, the result has to be earned again.</p>
+</div></section>
+
+<svg class="pen" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 120 5, 240 11, 380 8 S 640 6, 760 9 S 920 7, 998 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+
+<section class="test">
+<p class="label">How I'd test it</p>
+<h2>Half the trial sign-ups get the week. Half don't.</h2>
+<p>Measure check-ins in the first 7 days and trial-to-paid. My assumption to check first: most members work outside on fixed days. Your quiz answers can confirm or kill that in an afternoon.</p>
+</section>
+
+</main>
+<footer>
+<p>Jatin Bhatt</p>
+<div class="foot-links"><a href="/">jatinbhatt.me</a><a href="mailto:hello@jatinbhatt.me">hello@jatinbhatt.me</a></div>
+<p class="note">Everything about Letswork here comes from its public site, read in November 2026. Anything marked example is made up for the demo. I have none of your data.</p>
+</footer>
+<script>
+const tiers=[["Bronze",8,99],["Silver",16,249],["Gold",32,449],["Black",64,899]];
+const words=["","one day","two days","three days","four days","five days"];
+const names=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const preset={1:[1],2:[1,3],3:[0,2,4],4:[0,1,3,4],5:[0,1,2,3,4]};
+const ring='<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4c10 0 18 7 18 17s-8 19-19 19S3 32 4 21 13 5 24 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+const week=document.getElementById("lwWeek");
+names.forEach((d,i)=>{const b=document.createElement("button");b.innerHTML='<span aria-hidden="true">'+d[0]+'</span><span class="sr">'+d+'</span>'+ring;b.setAttribute("aria-pressed","false");b.dataset.i=i;week.appendChild(b)});
+let days=new Set(preset[3]);
+function render(){
+  [...week.children].forEach(b=>b.setAttribute("aria-pressed",days.has(+b.dataset.i)));
+  const n=days.size;
+  document.querySelectorAll("#lwDays .chip").forEach(c=>c.setAttribute("aria-pressed",+c.dataset.n===n));
+  const per=Math.ceil(n*4.3);
+  const t=tiers.find(t=>per<=t[1])||tiers[3];
+  document.getElementById("lwH").textContent=n?"Work somewhere better, "+(words[n]||n+" days")+" a week.":"Pick the days you'd rather not work from home.";
+  document.getElementById("lwTier").textContent=t[0];
+  document.getElementById("lwMeta").textContent="About "+per+" check-ins a month. "+t[0]+" covers up to "+t[1]+", from AED "+t[2]+".";
+  const list=[...days].sort().map(i=>names[i]).join(", ");
+  document.getElementById("lwDaysLine").textContent=n?"Your trial: "+list+". A 9am nudge on those days only.":"";
+}
+document.getElementById("lwDays").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;days=new Set(preset[+c.dataset.n]);render()});
+week.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;days.has(i)?days.delete(i):days.add(i);render()});
+document.getElementById("lwCta").addEventListener("click",()=>{document.getElementById("lwToast").textContent="Concept only. Nothing was signed up."});
+render();
+</script>
+</body></html>

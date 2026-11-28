@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Sooner: how much sooner?</title>
+<meta name="description" content="A concept for Sooner by Jatin Bhatt.">
+<meta name="theme-color" content="#F3EDE2">
+<link rel="icon" href="/favicon.ico">
+<link rel="preload" href="/fonts/fraunces-roman.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Fraunces";src:url(/fonts/fraunces-roman.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(/fonts/fraunces-italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(/fonts/plexmono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(/fonts/plexmono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--paper:#F3EDE2;--paper-2:#FBF8F2;--ink:#1C1915;--ink-2:#3A342D;--muted:#5E564C;--rule:#D8CDBB;--grey:#A9A296;
+--accent:#A93E19;--pen:#C42A1C;--serif:"Fraunces","Iowan Old Style",Palatino,Georgia,serif;--mono:"Plex Mono",ui-monospace,Menlo,monospace;
+--ease:cubic-bezier(0.22,1,0.36,1)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.55;
+font-variation-settings:"SOFT" 50,"WONK" 0;-webkit-font-smoothing:antialiased;font-variant-emoji:text;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus,button:focus,input:focus{outline:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.top{max-width:1120px;margin:0 auto;padding:8px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.top a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-size:18px}
+.top span{font-family:var(--mono);font-size:14px;color:var(--muted)}
+main{max-width:1120px;margin:0 auto;padding:0 24px 64px;animation:rise .6s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){main{animation:none}*{transition:none!important}}
+.intro{max-width:680px;padding:48px 0 32px}
+.kicker{font-family:var(--mono);font-size:14px;color:var(--muted);margin:0 0 16px}
+h1{font-weight:360;font-size:clamp(36px,7vw,56px);line-height:1.05;letter-spacing:-0.01em;margin:0 0 24px;text-wrap:balance}
+h2{font-weight:400;font-size:28px;line-height:1.15;margin:0 0 16px;text-wrap:balance}
+p{margin:0 0 16px;text-wrap:pretty;max-width:34em}
+.lede{font-size:22px;line-height:1.45;color:var(--ink-2)}
+.note{font-family:var(--mono);font-size:14px;line-height:1.5;color:var(--muted);max-width:60ch}
+.pen{display:block;width:100%;height:16px;margin:64px 0 48px;color:var(--pen)}
+.build{display:grid;gap:32px;align-items:start}
+@media(min-width:960px){.build{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
+.build>*{min-width:0}
+.label{font-family:var(--mono);font-size:14px;color:var(--muted);margin:0 0 8px}
+.ba{display:grid;gap:32px;grid-template-columns:1fr}
+@media(min-width:720px){.ba{grid-template-columns:1fr 1fr;gap:48px}}
+.ba figure{margin:0;min-width:0}
+.ba img{display:block;width:100%;max-width:320px;height:auto;border-radius:24px;border:1px solid var(--rule)}
+.ba figcaption{margin-top:16px;max-width:36ch}
+.why{display:grid;gap:32px}
+@media(min-width:900px){.why{grid-template-columns:1fr 1fr;gap:64px}}
+.bars{margin:8px 0 0}
+.bar-row{margin:0 0 16px}
+.bar-row .t{font-family:var(--mono);font-size:14px;color:var(--muted);margin:0 0 4px}
+.bar{height:44px;display:flex;align-items:center;justify-content:flex-end;padding:0 12px;font-size:18px;color:var(--ink);transform-origin:left}
+.bar.a{background:#CFC7B8}
+.bar.b{background:var(--pen);color:#fff}
+.test p{max-width:34em}
+footer{max-width:1120px;margin:0 auto;padding:32px 24px 48px;border-top:1px solid var(--rule)}
+footer p{margin:0 0 8px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+.foot-links{display:flex;flex-wrap:wrap;gap:0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;font:inherit;font-size:16px;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn{appearance:none;font:inherit;font-size:18px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:2px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--paper-2);border:2px solid var(--ink);margin-top:-11px}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--paper-2);border:2px solid var(--ink)}
+.field{margin:0 0 16px}
+.field .row{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.field label{font-size:16px;color:var(--ink-2)}
+.field output{font-family:var(--mono);font-size:16px}
+.big{font-size:clamp(40px,8vw,64px);line-height:1;font-weight:340;letter-spacing:-0.02em}
+.sheet{background:var(--paper-2);border:1px solid var(--rule);border-radius:28px;padding:24px}
+@media(min-width:600px){.sheet{padding:32px}}
+.toast{font-family:var(--mono);font-size:14px;color:var(--muted);min-height:24px;margin:8px 0 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:-1px;padding:0}
+
+.sn .label{margin:0 0 16px}
+.sn-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:24px 0 16px}
+.sn-head span:last-child{font-size:22px}
+.sn-bars .bar{transition:width .45s var(--ease);min-width:0;white-space:nowrap;font-size:16px}
+.q{font-size:22px;line-height:1.4;font-style:italic;margin:0 0 16px;padding:0;max-width:30ch}
+.phone{background:var(--paper-2);border:1px solid var(--rule);border-radius:36px;padding:32px 24px;max-width:320px;min-height:360px;display:flex;flex-direction:column;gap:12px}
+.ph-h{font-size:32px;line-height:1.1;margin:24px 0 0}
+.ph-s{color:var(--ink-2);margin:0 0 auto}
+.phone .btn{align-self:flex-start}
+</style></head>
+<body>
+<header class="top"><a href="/">Jatin Bhatt</a><span>for Sooner</span></header>
+<main>
+
+<section class="intro">
+<p class="kicker">A concept for Sooner</p>
+<h1>How much sooner?</h1>
+<p class="lede">The name is a promise about time. So I'd let every renter see their own: the months they save by putting down 10% instead of 20%.</p>
+</section>
+
+<section class="build">
+<div class="sheet sn" aria-label="Calculator, interactive">
+<p class="label">Sooner, concept</p>
+<div class="field"><div class="row"><label for="snP">Home price</label><output id="snPo" for="snP"></output></div><input type="range" id="snP" min="1000000" max="5000000" step="50000" value="2500000"></div>
+<div class="field"><div class="row"><label for="snS">Saved so far</label><output id="snSo" for="snS"></output></div><input type="range" id="snS" min="0" max="1500000" step="10000" value="250000"></div>
+<div class="field"><div class="row"><label for="snM">You save each month</label><output id="snMo" for="snM"></output></div><input type="range" id="snM" min="5000" max="60000" step="1000" value="15000"></div>
+<p class="sn-head" aria-live="polite"><span class="big" id="snBig">22 months</span><span id="snBigT">sooner</span></p>
+<div class="sn-bars">
+<div class="bar-row"><p class="t" id="snAT">Without Sooner</p><div class="bar a" id="snA"></div></div>
+<div class="bar-row"><p class="t" id="snBT">With Sooner</p><div class="bar b" id="snB"></div></div>
+</div>
+</div>
+<div>
+<p class="label">Why this, of everything on your site</p>
+<h2>Your best line is a buyer's quote.</h2>
+<blockquote class="q">"We had the 10% saved and thought we were two years away. We moved in four months later."</blockquote>
+<p>That's on your homepage, halfway down. The calculator lets every visitor run that sentence with their own numbers, in the first scroll.</p>
+<p class="note">Sooner's own numbers: 10% down instead of 20%, closing fees up to about 7.9% of the price, support at a fixed 7% a year over 12 to 60 months, salary AED 25K a month or more. Savings growth and fee changes ignored. A concept, not advice.</p>
+</div>
+</section>
+
+<svg class="pen" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 120 5, 240 11, 380 8 S 640 6, 760 9 S 920 7, 998 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+
+<section class="ba">
+<figure><div class="phone"><p class="label">Today, an applicant who doesn't qualify</p><p class="ph-h">Not eligible yet.</p><p class="ph-s">A dead end. My guess at today's flow; I couldn't see past the eligibility check.</p></div>
+<figcaption><p class="label">Assumed today</p><p>Some of the 9,000 applications your November release mentions won't qualify today. They've already told you where they want to live and what they earn.</p></figcaption></figure>
+<figure><div class="phone"><p class="label">Concept</p><p class="ph-h" id="snNot">You're 9 months away.</p><p class="ph-s" id="snNotS">At AED 15K a month, you'll have your 18% by August 2027. We'll check in then, with homes in your budget.</p><button class="btn">Keep my place</button></div>
+<figcaption><p class="label">Concept</p><p>A date instead of a no. The same maths as the calculator, sent back to them when the date comes.</p></figcaption></figure>
+</section>
+
+<svg class="pen" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 120 5, 240 11, 380 8 S 640 6, 760 9 S 920 7, 998 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+
+<section class="why"><div>
+<p class="label">Where my view comes from</p>
+<h2>I've seen this move a number before.</h2>
+<p>I ran growth at Miracle of Mind, Isha Foundation's meditation app, over 3.5M users. With product and engineering, we redesigned a new user's first 72 hours. The first useful moment moved to the very start, inside registration.</p>
+</div>
+<div class="bars" role="img" aria-label="Activation at Miracle of Mind went from 69% to 80%">
+<div class="bar-row"><p class="t">Activation, before</p><div class="bar a" style="width:69%">69%</div></div>
+<div class="bar-row"><p class="t">Activation, after</p><div class="bar b" style="width:80%">80%</div></div>
+<p class="note">90-day churn fell 17% too. These are my numbers, not yours: the method carries over, the result has to be earned again.</p>
+</div></section>
+
+<svg class="pen" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 120 5, 240 11, 380 8 S 640 6, 760 9 S 920 7, 998 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+
+<section class="test">
+<p class="label">How I'd test it</p>
+<h2>Calculator above the fold for half your visitors.</h2>
+<p>Measure applications started, and how many "not yet" applicants come back by their date. Assumption to check first: that a real share of applicants are ineligible today. Your funnel will show the share.</p>
+</section>
+
+</main>
+<footer>
+<p>Jatin Bhatt</p>
+<div class="foot-links"><a href="/">jatinbhatt.me</a><a href="mailto:hello@jatinbhatt.me">hello@jatinbhatt.me</a></div>
+<p class="note">Everything about Sooner here comes from its public site, read in November 2026. Anything marked example is made up for the demo. I have none of your data.</p>
+</footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>n>=1e6?"AED "+(n/1e6).toFixed(2).replace(/\.?0+$/,"")+"M":"AED "+Math.round(n/1000)+"K";
+const FEES=0.079;
+function months(need,saved,m){return Math.max(0,Math.ceil((need-saved)/m))}
+function when(mo){const d=new Date();d.setMonth(d.getMonth()+mo);return d.toLocaleDateString("en-GB",{month:"long",year:"numeric"})}
+function render(){
+  const p=+$("snP").value,s=+$("snS").value,m=+$("snM").value;
+  $("snPo").textContent=fmt(p);$("snSo").textContent=fmt(s);$("snMo").textContent="AED "+(m/1000)+"K";
+  const needA=p*(0.20+FEES),needB=p*(0.10+FEES);
+  const a=months(needA,s,m),b=months(needB,s,m);
+  const max=Math.max(a,1);
+  $("snA").style.width=Math.max(18,100*a/max)+"%";
+  $("snB").style.width=b===0?"18%":Math.max(18,100*b/max)+"%";
+  $("snA").textContent=a===0?"today":a+" mo";
+  $("snB").textContent=b===0?"today":b+" mo";
+  $("snAT").textContent="Without Sooner: "+fmt(needA)+" upfront, "+(a===0?"ready now":"ready "+when(a));
+  $("snBT").textContent="With Sooner: "+fmt(needB)+" upfront, "+(b===0?"ready now":"ready "+when(b));
+  const d=a-b;
+  if(a===0){$("snBig").textContent="Ready";$("snBigT").textContent="either way. Sooner keeps half your savings in your pocket."}
+  else if(b===0){$("snBig").textContent="Today";$("snBigT").textContent="instead of in "+a+" months."}
+  else{$("snBig").textContent=d+(d===1?" month":" months");$("snBigT").textContent="sooner."}
+  $("snNot").textContent=b===0?"You can apply today.":"You're "+b+(b===1?" month":" months")+" away.";
+  $("snNotS").textContent=b===0?"You already have the 18% you need for this home.":"At "+$("snMo").textContent+" a month, you'll have your 18% by "+when(b)+". We'll check in then, with homes in your budget.";
+}
+["snP","snS","snM"].forEach(i=>$(i).addEventListener("input",render));render();
+</script>
+</body></html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Clinica: from symptom to confirmed slot</title>
+<meta name="description" content="A booking-flow concept for Clinica World by Jatin Bhatt.">
+<meta name="theme-color" content="#F3EDE2">
+<link rel="icon" href="/favicon.ico">
+<link rel="preload" href="/fonts/fraunces-roman.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Fraunces";src:url(/fonts/fraunces-roman.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(/fonts/fraunces-italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(/fonts/plexmono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(/fonts/plexmono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--paper:#F3EDE2;--paper-2:#FBF8F2;--ink:#1C1915;--ink-2:#3A342D;--muted:#5E564C;--rule:#D8CDBB;--grey:#A9A296;
+--accent:#A93E19;--pen:#C42A1C;--serif:"Fraunces","Iowan Old Style",Palatino,Georgia,serif;--mono:"Plex Mono",ui-monospace,Menlo,monospace;
+--ease:cubic-bezier(0.22,1,0.36,1)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.55;
+font-variation-settings:"SOFT" 50,"WONK" 0;-webkit-font-smoothing:antialiased;font-variant-emoji:text;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus,button:focus,input:focus{outline:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.top{max-width:1120px;margin:0 auto;padding:8px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.top a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-size:18px}
+.top span{font-family:var(--mono);font-size:14px;color:var(--muted)}
+main{max-width:1120px;margin:0 auto;padding:0 24px 64px;animation:rise .6s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){main{animation:none}*{transition:none!important}}
+.intro{max-width:680px;padding:48px 0 32px}
+.kicker{font-family:var(--mono);font-size:14px;color:var(--muted);margin:0 0 16px}
+h1{font-weight:360;font-size:clamp(36px,7vw,56px);line-height:1.05;letter-spacing:-0.01em;margin:0 0 24px;text-wrap:balance}
+h2{font-weight:400;font-size:28px;line-height:1.15;margin:0 0 16px;text-wrap:balance}
+p{margin:0 0 16px;text-wrap:pretty;max-width:34em}
+.lede{font-size:22px;line-height:1.45;color:var(--ink-2)}
+.note{font-family:var(--mono);font-size:14px;line-height:1.5;color:var(--muted);max-width:60ch}
+.pen{display:block;width:100%;height:16px;margin:64px 0 48px;color:var(--pen)}
+.build{display:grid;gap:32px;align-items:start}
+@media(min-width:960px){.build{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
+.build>*{min-width:0}
+.label{font-family:var(--mono);font-size:14px;color:var(--muted);margin:0 0 8px}
+.ba{display:grid;gap:32px;grid-template-columns:1fr}
+@media(min-width:720px){.ba{grid-template-columns:1fr 1fr;gap:48px}}
+.ba figure{margin:0;min-width:0}
+.ba img{display:block;width:100%;max-width:320px;height:auto;border-radius:24px;border:1px solid var(--rule)}
+.ba figcaption{margin-top:16px;max-width:36ch}
+.why{display:grid;gap:32px}
+@media(min-width:900px){.why{grid-template-columns:1fr 1fr;gap:64px}}
+.bars{margin:8px 0 0}
+.bar-row{margin:0 0 16px}
+.bar-row .t{font-family:var(--mono);font-size:14px;color:var(--muted);margin:0 0 4px}
+.bar{height:44px;display:flex;align-items:center;justify-content:flex-end;padding:0 12px;font-size:18px;color:var(--ink);transform-origin:left}
+.bar.a{background:#CFC7B8}
+.bar.b{background:var(--pen);color:#fff}
+.test p{max-width:34em}
+footer{max-width:1120px;margin:0 auto;padding:32px 24px 48px;border-top:1px solid var(--rule)}
+footer p{margin:0 0 8px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+.foot-links{display:flex;flex-wrap:wrap;gap:0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;font:inherit;font-size:16px;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn{appearance:none;font:inherit;font-size:18px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:2px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--paper-2);border:2px solid var(--ink);margin-top:-11px}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--paper-2);border:2px solid var(--ink)}
+.field{margin:0 0 16px}
+.field .row{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.field label{font-size:16px;color:var(--ink-2)}
+.field output{font-family:var(--mono);font-size:16px}
+.big{font-size:clamp(40px,8vw,64px);line-height:1;font-weight:340;letter-spacing:-0.02em}
+.sheet{background:var(--paper-2);border:1px solid var(--rule);border-radius:28px;padding:24px}
+@media(min-width:600px){.sheet{padding:32px}}
+.toast{font-family:var(--mono);font-size:14px;color:var(--muted);min-height:24px;margin:8px 0 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:-1px;padding:0}
+
+.device{background:var(--paper-2);border:1px solid var(--rule);border-radius:40px;padding:32px 24px;max-width:400px;min-height:520px;width:100%;margin:0 auto}
+.scr{display:flex;flex-direction:column;gap:16px}
+.scr[hidden]{display:none}
+.scr .label{margin:0}
+.cl-h{font-size:28px;line-height:1.15;margin:0}
+.cl-input{border:1px solid var(--ink);border-radius:16px;padding:12px 16px;font-size:18px;min-height:52px}
+.scr .btn{align-self:stretch}
+.docs{display:flex;flex-direction:column}
+.doc{appearance:none;font:inherit;text-align:left;background:transparent;border:0;border-top:1px solid var(--rule);padding:16px 0;color:var(--ink);cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:4px 16px;min-height:44px}
+.doc:last-child{border-bottom:1px solid var(--rule)}
+.doc b{font-weight:450;font-size:18px}
+.doc .slot{font-size:18px;color:var(--pen);text-align:right}
+.doc small{font-family:var(--mono);font-size:14px;color:var(--muted)}
+.cl-wait{position:relative;width:160px;height:160px;margin:16px auto}
+.cl-wait svg{width:160px;height:160px}
+#clArc{transition:stroke-dashoffset .2s linear}
+.cl-min{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cl-of{font-family:var(--mono);font-size:14px;color:var(--muted)}
+.cl-s{margin:0;color:var(--ink-2)}
+.flow{list-style:none;margin:0 0 24px;padding:0}
+.flow li{border-top:1px solid var(--rule);padding:16px 0;display:grid;grid-template-columns:88px 1fr;gap:16px}
+.flow li span{font-family:var(--mono);font-size:14px;color:var(--muted);padding-top:4px}
+.flow li:last-child span{color:var(--pen)}
+.phone{background:var(--paper-2);border:1px solid var(--rule);border-radius:36px;padding:32px 24px;max-width:320px;min-height:360px;display:flex;flex-direction:column;gap:12px}
+.ph-h{font-size:32px;line-height:1.1;margin:24px 0 0}
+.ph-s{color:var(--ink-2);margin:0 0 auto}
+</style></head>
+<body>
+<header class="top"><a href="/">Jatin Bhatt</a><span>for Clinica World</span></header>
+<main>
+
+<section class="intro">
+<p class="kicker">A booking-flow concept for Clinica World</p>
+<h1>From “my tooth hurts” to a confirmed slot.</h1>
+<p class="lede">In January you posted that Clinica needed a PM to improve the experience across the app. I'd start with the wait between asking for a slot and knowing you have one.</p>
+</section>
+
+<section class="build">
+<div class="device" aria-label="Booking prototype, interactive">
+<div class="scr" id="cl0">
+<p class="label">Clinica, concept. Example data.</p>
+<p class="cl-h">What's bothering you?</p>
+<div class="cl-input" id="clText">Toothache since last night</div>
+<div class="chips" id="clSym"><button class="chip" aria-pressed="true" data-s="Toothache since last night" data-k="Dentist">Toothache</button><button class="chip" aria-pressed="false" data-s="Itchy rash on my arm" data-k="Dermatologist">Rash</button><button class="chip" aria-pressed="false" data-s="Knee pain after running" data-k="Physiotherapist">Knee pain</button></div>
+<button class="btn" data-go="1">See who can see me today</button>
+</div>
+<div class="scr" id="cl1" hidden>
+<p class="label">3 doctors with a slot today</p>
+<p class="cl-h" id="clK">Dentists near you</p>
+<div class="docs" id="clDocs"></div>
+<button class="btn ghost" data-go="0">Back</button>
+</div>
+<div class="scr" id="cl2" hidden>
+<p class="label">Request sent</p>
+<div class="cl-wait"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#D8CDBB" stroke-width="6"/><circle id="clArc" cx="60" cy="60" r="52" fill="none" stroke="#C42A1C" stroke-width="6" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg><div class="cl-min"><span class="big" id="clMin">0</span><span class="cl-of">min</span></div></div>
+<p class="cl-h" id="clStat" aria-live="polite">Waiting for the clinic</p>
+<p class="cl-s" id="clSub">This clinic usually confirms in about 12 minutes. If there's no answer in 30, we'll offer you the next free slot nearby.</p>
+<button class="btn ghost" data-go="0">Start again</button>
+</div>
+</div>
+<div>
+<p class="label">What changes</p>
+<ol class="flow">
+<li><span>Today</span>Search or describe symptoms, browse a list, send a request, then wait. No sign of how long.</li>
+<li><span>Concept</span>Describe it. Get three doctors who can see you today, ranked by how fast their clinic confirms. See the wait. Get a fallback at 30 minutes.</li>
+</ol>
+<p>A patient who doesn't know if they're booked keeps searching elsewhere. That's my guess, and your request-to-confirmation times can prove or kill it in a day.</p>
+<p class="note">Request and confirm, pay at the clinic, next available time and symptom search are from clinicaworld.com, November 2026. Doctors, slots and confirmation times in the prototype are examples.</p>
+</div>
+</section>
+
+<svg class="pen" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 120 5, 240 11, 380 8 S 640 6, 760 9 S 920 7, 998 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+
+<section class="ba">
+<figure><img src="before.jpg" alt="Clinica's current mobile homepage: Find the right doctor, faster, with a search bar" width="520" height="826" loading="lazy">
+<figcaption><p class="label">Today</p><p>"Find the right doctor, faster." The search is good. The faster part ends when the request is sent.</p></figcaption></figure>
+<figure><div class="phone"><p class="label">Concept</p><p class="ph-h">Booked by 4:30 today.</p><p class="ph-s">The clinic confirmed in 9 minutes. Pay at the clinic, as always.</p><p class="note">Example</p></div>
+<figcaption><p class="label">Concept</p><p>"Faster" carried through to the confirmation, which is the moment the patient actually feels.</p></figcaption></figure>
+</section>
+
+<svg class="pen" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 120 5, 240 11, 380 8 S 640 6, 760 9 S 920 7, 998 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+
+<section class="why"><div>
+<p class="label">Where my view comes from</p>
+<h2>I've seen this move a number before.</h2>
+<p>I ran growth at Miracle of Mind, Isha Foundation's meditation app, over 3.5M users. With product and engineering, we redesigned a new user's first 72 hours. We moved the first useful moment inside registration, so nobody waited to get value.</p>
+</div>
+<div class="bars" role="img" aria-label="Activation at Miracle of Mind went from 69% to 80%">
+<div class="bar-row"><p class="t">Activation, before</p><div class="bar a" style="width:69%">69%</div></div>
+<div class="bar-row"><p class="t">Activation, after</p><div class="bar b" style="width:80%">80%</div></div>
+<p class="note">90-day churn fell 17% too. These are my numbers, not yours: the method carries over, the result has to be earned again.</p>
+</div></section>
+
+<svg class="pen" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 120 5, 240 11, 380 8 S 640 6, 760 9 S 920 7, 998 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+
+<section class="test">
+<p class="label">How I'd test it</p>
+<h2>Start by measuring the wait.</h2>
+<p>Median minutes from request to confirmation, by clinic, and the share of requests confirmed. Then show the expected wait to half of patients. Assumption to check first: confirmation times vary a lot between clinics. If they're already fast everywhere, the wait isn't the problem.</p>
+</section>
+
+</main>
+<footer>
+<p>Jatin Bhatt</p>
+<div class="foot-links"><a href="/">jatinbhatt.me</a><a href="mailto:hello@jatinbhatt.me">hello@jatinbhatt.me</a></div>
+<p class="note">Everything about Clinica World here comes from its public site, read in November 2026. Anything marked example is made up for the demo. I have none of your data.</p>
+</footer>
+<script>
+const $=id=>document.getElementById(id);
+let kind="Dentist",timer=null;
+const D=[["Dr. A, "+"{k}","JLT. Takes your insurer.","4:30 pm","Confirms in ~12 min"],["Dr. B, {k}","Business Bay. Takes your insurer.","5:15 pm","Confirms in ~20 min"],["Dr. C, {k}","Barsha Heights. 30% off a first visit.","6:00 pm","Confirms in ~45 min"]];
+function go(n){[0,1,2].forEach(i=>$("cl"+i).hidden=i!==n);clearInterval(timer);if(n===1)docs();if(n===2)wait()}
+function docs(){$("clK").textContent=kind+"s who can see you today";$("clDocs").innerHTML=D.map((d,i)=>'<button class="doc" data-i="'+i+'"><b>'+d[0].replace("{k}",kind.toLowerCase())+'</b><span class="slot">'+d[2]+'</span><small>'+d[1]+'</small><small>'+d[3]+'</small></button>').join("")}
+function wait(){let m=0;const end=9;$("clStat").textContent="Waiting for the clinic";$("clSub").textContent="This clinic usually confirms in about 12 minutes. If there's no answer in 30, we'll offer you the next free slot nearby.";
+ const tick=()=>{$("clMin").textContent=m;$("clArc").style.strokeDashoffset=326.7*(1-m/30);if(m>=end){clearInterval(timer);$("clStat").textContent="Confirmed for 4:30 pm today";$("clSub").textContent="Pay at the clinic, as always. We'll remind you an hour before.";return}m++};
+ tick();timer=setInterval(tick,matchMedia("(prefers-reduced-motion: reduce)").matches?60:420)}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){go(+g.dataset.go);return}
+ const s=e.target.closest("#clSym .chip");if(s){document.querySelectorAll("#clSym .chip").forEach(c=>c.setAttribute("aria-pressed",c===s));$("clText").textContent=s.dataset.s;kind=s.dataset.k;return}
+ if(e.target.closest(".doc"))go(2)});
+</script>
+</body></html>
