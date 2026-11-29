@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Lune: one transaction, enriched, on the homepage</title>
+<meta name="description" content="A product concept for Lune by Jatin Bhatt.">
+<meta name="theme-color" content="#F3EDE2">
+<link rel="icon" href="/favicon.ico">
+<link rel="preload" href="/fonts/fraunces-roman.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Fraunces";src:url(/fonts/fraunces-roman.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(/fonts/fraunces-italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(/fonts/plexmono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(/fonts/plexmono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--paper:#F3EDE2;--paper-2:#FBF8F2;--ink:#1C1915;--ink-2:#3A342D;--muted:#5E564C;--rule:#D8CDBB;--grey:#A9A296;
+--accent:#A93E19;--pen:#C42A1C;--serif:"Fraunces","Iowan Old Style",Palatino,Georgia,serif;--mono:"Plex Mono",ui-monospace,Menlo,monospace;
+--ease:cubic-bezier(0.22,1,0.36,1)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.55;
+font-variation-settings:"SOFT" 50,"WONK" 0;-webkit-font-smoothing:antialiased;font-variant-emoji:text;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus,button:focus,input:focus{outline:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.top{max-width:1120px;margin:0 auto;padding:8px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.top a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-size:18px}
+.top span{font-family:var(--mono);font-size:14px;color:var(--muted)}
+main{max-width:1120px;margin:0 auto;padding:0 24px 64px;animation:rise .6s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){main{animation:none}*{transition:none!important}}
+.intro{max-width:680px;padding:48px 0 32px}
+.kicker{font-family:var(--mono);font-size:14px;color:var(--muted);margin:0 0 16px}
+h1{font-weight:360;font-size:clamp(36px,7vw,56px);line-height:1.05;letter-spacing:-0.01em;margin:0 0 24px;text-wrap:balance}
+h2{font-weight:400;font-size:28px;line-height:1.15;margin:0 0 16px;text-wrap:balance}
+p{margin:0 0 16px;text-wrap:pretty;max-width:34em}
+.lede{font-size:22px;line-height:1.45;color:var(--ink-2)}
+.note{font-family:var(--mono);font-size:14px;line-height:1.5;color:var(--muted);max-width:60ch}
+.pen{display:block;width:100%;height:16px;margin:64px 0 48px;color:var(--pen)}
+.build{display:grid;gap:32px;align-items:start}
+@media(min-width:960px){.build{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
+.build>*{min-width:0}
+.label{font-family:var(--mono);font-size:14px;color:var(--muted);margin:0 0 8px}
+.ba{display:grid;gap:32px;grid-template-columns:1fr}
+@media(min-width:720px){.ba{grid-template-columns:1fr 1fr;gap:48px}}
+.ba figure{margin:0;min-width:0}
+.ba img{display:block;width:100%;max-width:320px;height:auto;border-radius:24px;border:1px solid var(--rule)}
+.ba figcaption{margin-top:16px;max-width:36ch}
+.why{display:grid;gap:32px}
+@media(min-width:900px){.why{grid-template-columns:1fr 1fr;gap:64px}}
+.bars{margin:8px 0 0}
+.bar-row{margin:0 0 16px}
+.bar-row .t{font-family:var(--mono);font-size:14px;color:var(--muted);margin:0 0 4px}
+.bar{height:44px;display:flex;align-items:center;justify-content:flex-end;padding:0 12px;font-size:18px;color:var(--ink);transform-origin:left}
+.bar.a{background:#CFC7B8}
+.bar.b{background:var(--pen);color:#fff}
+.test p{max-width:34em}
+footer{max-width:1120px;margin:0 auto;padding:32px 24px 48px;border-top:1px solid var(--rule)}
+footer p{margin:0 0 8px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+.foot-links{display:flex;flex-wrap:wrap;gap:0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;font:inherit;font-size:16px;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn{appearance:none;font:inherit;font-size:18px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:2px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--paper-2);border:2px solid var(--ink);margin-top:-11px}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--paper-2);border:2px solid var(--ink)}
+.field{margin:0 0 16px}
+.field .row{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.field label{font-size:16px;color:var(--ink-2)}
+.field output{font-family:var(--mono);font-size:16px}
+.big{font-size:clamp(40px,8vw,64px);line-height:1;font-weight:340;letter-spacing:-0.02em}
+.sheet{background:var(--paper-2);border:1px solid var(--rule);border-radius:28px;padding:24px}
+@media(min-width:600px){.sheet{padding:32px}}
+.toast{font-family:var(--mono);font-size:14px;color:var(--muted);min-height:24px;margin:8px 0 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:-1px;padding:0}
+
+p{max-width:31em}
+.lede{max-width:30em}
+.top{position:sticky;top:0;z-index:5;background:rgba(243,237,226,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid transparent}
+.intro{max-width:760px;padding:56px 0 24px}
+.hero-h{font-size:clamp(40px,8.4vw,76px);line-height:1.02;font-weight:340;letter-spacing:-0.02em}
+.hero-h em{font-style:italic;color:var(--pen)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.toc a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--rule);border-radius:999px;font-family:var(--mono);font-size:14px;color:var(--ink);text-decoration:none;background:var(--paper-2)}
+.toc a b{font-weight:500;color:var(--pen)}
+.ch{scroll-margin-top:72px}
+.ch-head{max-width:760px;margin:0 0 32px}
+.ch-num{font-family:var(--mono);font-size:14px;color:var(--pen);margin:0 0 8px}
+.ch-head h2{font-size:clamp(28px,4.6vw,40px);line-height:1.1;font-weight:360}
+.ev{display:grid;gap:40px}
+@media(min-width:900px){.ev{grid-template-columns:1fr 1fr;gap:56px}}
+.shot{display:grid;gap:20px;align-items:start}
+@media(min-width:600px){.shot{grid-template-columns:minmax(0,240px) minmax(0,1fr)}}
+.shot img{display:block;width:100%;max-width:280px;height:auto;border-radius:28px;border:1px solid var(--rule);box-shadow:0 1px 0 var(--rule),0 18px 40px -24px rgba(28,25,21,.35);background:#fff}
+.marks{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.marks li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}
+.marks li>span{width:28px;height:28px;border-radius:50%;background:var(--pen);color:#fff;font-family:var(--mono);font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.marks p{margin:0}
+.marks .src{font-family:var(--mono);font-size:14px;color:var(--muted);display:block;margin-top:4px}
+.revs{display:grid;gap:16px;margin-top:40px}
+@media(min-width:900px){.revs{grid-template-columns:repeat(3,1fr)}}
+.rev{margin:0;background:var(--paper-2);border:1px solid var(--rule);border-radius:20px;padding:20px}
+.revs[style*="1fr"]{max-width:640px}
+.rev blockquote{margin:0 0 12px;font-size:17px;line-height:1.5}
+.rev figcaption{font-family:var(--mono);font-size:14px;color:var(--muted)}
+.rev .r1{color:var(--pen)}
+.callout{border-left:3px solid var(--pen);padding:4px 0 4px 20px;margin:32px 0 0;max-width:32em;font-size:20px;line-height:1.45}
+.lever2{display:grid;gap:32px;align-items:start}
+@media(min-width:960px){.lever2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
+.lever2>*{min-width:0}
+.phone{background:var(--paper-2);border:1px solid var(--rule);border-radius:36px;padding:28px 22px;max-width:360px;box-shadow:0 24px 48px -32px rgba(28,25,21,.4)}
+.ph-h{font-size:26px;line-height:1.15;margin:0 0 8px;font-weight:380;text-wrap:balance}
+.ph-s{font-size:16px;color:var(--ink-2);margin:0 0 16px}
+.tl{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--rule);font-size:16px}
+.tl li b{font-family:var(--mono);font-weight:500;font-size:14px;color:var(--muted)}
+.tl li.hot b{color:var(--pen)}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:999px;padding:2px;margin:0 0 8px}
+.seg button{appearance:none;font:inherit;font-size:15px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:899px){.days{grid-template-columns:1fr}}
+.day{background:var(--paper-2);border:1px solid var(--rule);border-radius:24px;padding:24px}
+.day h3{font-family:var(--mono);font-weight:500;font-size:14px;color:var(--pen);margin:0 0 8px}
+.day p.big2{font-size:22px;line-height:1.25;margin:0 0 12px}
+.day ul{margin:0;padding-left:18px;font-size:16px}
+.day li{margin:0 0 8px}
+.bl{display:grid;gap:12px;margin-top:32px}
+.bl-row{display:grid;gap:8px 24px;background:var(--paper-2);border:1px solid var(--rule);border-radius:20px;padding:20px}
+@media(min-width:900px){.bl-row{grid-template-columns:56px 1.6fr 1fr 1fr;align-items:start}.bl-head{display:grid!important}}
+.bl-head{display:none;grid-template-columns:56px 1.6fr 1fr 1fr;gap:24px;padding:0 20px;font-family:var(--mono);font-size:14px;color:var(--muted)}
+.bl-row .id{font-family:var(--mono);font-size:14px;color:var(--pen)}
+.bl-row p{margin:0;font-size:16px}
+.bl-row .k{font-family:var(--mono);font-size:14px;color:var(--muted);display:block}
+@media(min-width:900px){.bl-row .k{display:none}}
+.proof{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:24px;overflow:hidden}
+@media(min-width:900px){.proof{grid-template-columns:repeat(4,1fr)}}
+.pf{background:var(--paper-2);padding:20px;opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.proof.in .pf{opacity:1;transform:none}
+.proof.in .pf:nth-child(2){transition-delay:.06s}.proof.in .pf:nth-child(3){transition-delay:.12s}.proof.in .pf:nth-child(4){transition-delay:.18s}.proof.in .pf:nth-child(5){transition-delay:.24s}.proof.in .pf:nth-child(6){transition-delay:.3s}.proof.in .pf:nth-child(7){transition-delay:.36s}.proof.in .pf:nth-child(8){transition-delay:.42s}
+@media (prefers-reduced-motion:reduce){.pf{opacity:1;transform:none}}
+.pf .n{font-size:clamp(28px,4vw,40px);line-height:1;font-weight:340;letter-spacing:-0.02em;margin:0 0 8px}
+.pf .n i{color:var(--pen);font-style:normal}
+.pf .l{font-family:var(--mono);font-size:14px;line-height:1.45;color:var(--muted);margin:0}
+.vault{display:grid;gap:0;margin-top:32px;border-top:1px solid var(--rule)}
+@media(min-width:900px){.vault{grid-template-columns:repeat(2,1fr);column-gap:48px}}
+.vault a{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;min-height:56px;padding:12px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.vault a span{font-size:18px}
+.vault a small{display:block;font-family:var(--mono);font-size:14px;color:var(--muted)}
+.vault a::after{content:"";width:10px;height:10px;border-top:2px solid var(--pen);border-right:2px solid var(--pen);transform:rotate(45deg)}
+.cta{background:var(--ink);color:var(--paper);border-radius:32px;padding:40px 28px;margin-top:8px}
+@media(min-width:900px){.cta{padding:56px}}
+.cta h2{color:var(--paper);font-size:clamp(30px,5vw,48px);font-weight:340;margin:0 0 16px}
+.cta p{color:#D8CDBB}
+.cta .btn{background:var(--paper);color:var(--ink);display:inline-flex;align-items:center;text-decoration:none;margin-top:8px}
+.cta .note{color:#B9AE9C}
+.tag{display:inline-block;font-family:var(--mono);font-size:14px;color:var(--pen);border:1px solid var(--pen);border-radius:999px;padding:2px 10px;margin:0 0 12px}
+
+.hero4{display:grid;gap:20px;padding:20px 0 8px;align-items:start}
+@media(min-width:960px){.hero4{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;padding:48px 0 16px}.hero4 .h4txt{position:sticky;top:96px}}
+.hero4>*{min-width:0}
+.h4txt .kicker{margin:0 0 8px}
+.h4{font-size:clamp(34px,7.4vw,64px);line-height:1.04;font-weight:340;letter-spacing:-0.02em;margin:0 0 12px;text-wrap:balance}
+.h4 em{font-style:italic;color:var(--pen)}
+.h4sub{font-size:18px;color:var(--ink-2);margin:0 0 4px}
+@media(max-width:959px){.h4txt .toc{display:none}}
+.stage{position:relative}
+.hseg{display:inline-flex;border:1px solid var(--ink);border-radius:999px;padding:2px;margin:0 0 12px;background:var(--paper)}
+.hseg button{appearance:none;font:inherit;font-size:15px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.hseg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.hseg button[data-p="new"][aria-pressed="true"]{background:var(--pen)}
+.panel{animation:pin .45s var(--ease) both}
+@keyframes pin{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+.today img{display:block;width:100%;max-width:380px;height:auto;border-radius:28px;border:1px solid var(--rule);background:#fff;box-shadow:0 24px 48px -32px rgba(28,25,21,.4)}
+.today .note{margin-top:12px}
+.stage .sheet,.stage .device{box-shadow:0 30px 60px -36px rgba(28,25,21,.45)}
+details.how{margin-top:16px;border-top:1px solid var(--rule);padding-top:4px;max-width:560px}
+details.how summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-family:var(--mono);font-size:14px;color:var(--muted);list-style:none}
+details.how summary::-webkit-details-marker{display:none}
+details.how summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--pen);border-bottom:2px solid var(--pen);transform:rotate(-45deg);margin-right:12px;transition:transform .2s}
+details.how[open] summary::before{transform:rotate(45deg)}
+details.how h2{font-size:22px}
+.ch-head .lede{font-size:20px}
+
+.dev{--brand:#1C1915;--brand-ink:#fff;background:#fff;color:#16130f;border:1px solid var(--rule);border-radius:36px;padding:20px 18px 22px;max-width:380px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.45;box-shadow:0 30px 60px -36px rgba(28,25,21,.45)}
+.dev *{font-family:inherit}
+.dev .bar5{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px;font-size:14px;color:#6b645a}
+.dev .bar5 b{color:#16130f;font-weight:650;font-size:15px;letter-spacing:-.01em}
+.dev .cap{display:inline-block;font-size:14px;letter-spacing:.02em;color:#6b645a;border:1px solid #ddd5c8;border-radius:999px;padding:0 8px}
+.dev h3{font-size:24px;line-height:1.15;font-weight:680;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.dev p{margin:0 0 10px;max-width:none}
+.dev .mut{color:#6b645a;font-size:14px}
+.dev .b5{appearance:none;border:0;border-radius:14px;min-height:48px;padding:0 18px;font-size:16px;font-weight:620;background:var(--brand);color:var(--brand-ink);cursor:pointer;width:100%;transition:transform .15s,opacity .2s}
+.dev .b5:active{transform:scale(.98)}
+.dev .b5.ghost{background:transparent;color:#16130f;border:1px solid #d9d1c4}
+.dev .c5{appearance:none;font-size:14px;min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid #d9d1c4;background:#fff;color:#16130f;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.dev .c5[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.dev .row5{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.dev .card5{border:1px solid #ece5d9;border-radius:18px;padding:14px;background:#fbf9f5;margin:0 0 12px}
+.dev .big5{font-size:40px;line-height:1;font-weight:700;letter-spacing:-.03em;margin:4px 0 6px}
+.dev .step5{display:none}.dev .step5.on{display:block;animation:pin .4s var(--ease) both}
+.dev .prog5{display:flex;gap:4px;margin:0 0 16px}.dev .prog5 i{flex:1;height:4px;border-radius:4px;background:#ece5d9;transition:background .3s}.dev .prog5 i.on{background:var(--brand)}
+.dev input[type=range]::-webkit-slider-runnable-track{background:#d9d1c4}
+.dev input[type=range]::-webkit-slider-thumb{border-color:var(--brand)}
+.dev .tick5{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:10px 0;border-top:1px solid #ece5d9}
+.dev .tick5 .dot{width:22px;height:22px;border-radius:50%;border:2px solid #d9d1c4;margin-top:1px;transition:all .25s}
+.dev .tick5.done .dot{background:var(--brand);border-color:var(--brand);box-shadow:inset 0 0 0 4px #fff}
+.dev .toast5{font-size:14px;color:#6b645a;min-height:20px;margin:10px 0 0}
+.dev svg{display:block}
+.legend5{font-family:var(--mono);font-size:14px;color:var(--muted);margin:10px 0 0;max-width:380px}
+.split5{display:grid;gap:24px}
+@media(min-width:960px){.split5{grid-template-columns:1fr 1fr;gap:56px}}
+.split5>*{min-width:0}
+
+.dev.lnx{--brand:#0F766E}
+.ln-list{margin:0 0 8px}
+.ln-r{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #ece5d9;min-height:52px}
+.ln-r .lg{width:36px;height:36px;border-radius:10px;background:#ece5d9;color:#6b645a;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;transition:background .3s}
+.ln-r .t b{display:block;font-size:15px}.ln-r .t span{font-size:14px;color:#6b645a}
+.ln-r .raw{font-family:ui-monospace,Menlo,monospace;font-size:14px;color:#3a352e;word-break:break-all}
+.ln-r .am{font-weight:650;font-size:15px}
+.ln-rec{display:inline-block;font-size:14px;color:#0F766E;font-weight:650}
+.ln-sum{font-weight:650;min-height:22px}
+.ln-try{border-top:1px solid #ece5d9;padding-top:10px}
+.ln-tr{display:flex;gap:8px;margin-top:4px}
+.ln-tr input{flex:1;min-width:0;min-height:44px;border:1px solid #d9d1c4;border-radius:12px;padding:0 10px;font-family:ui-monospace,Menlo,monospace;font-size:16px}
+.ln-out{min-height:22px;margin-top:8px!important}
+.ln-cat p{display:grid;grid-template-columns:100px 1fr 88px;gap:8px;align-items:center;margin:0 0 8px;font-size:14px}
+.ln-cat i{display:block;height:12px;border-radius:6px;background:#0F766E;transition:width .4s var(--ease)}
+.ln-cat b{text-align:right}
+.ln-nudge{background:#ecf7f5;border-color:#cbe8e3;margin-top:10px}
+.ln-nudge p{margin:0 0 4px}
+</style></head>
+<body>
+<header class="top"><a href="/">Jatin Bhatt</a><span>for Lune</span></header>
+<main>
+<section class="hero4">
+<div class="h4txt">
+<p class="kicker">For the Lune team · a concept by Jatin Bhatt</p>
+<h1 class="h4">Lune, proven on <em>one messy transaction</em>.</h1>
+<p class="h4sub">Your homepage, redesigned so a bank’s product lead sees enrichment happen instead of reading about it: raw card strings on a statement turn into merchants, categories and subscriptions in a tap.</p>
+<ul class="toc"><li><a href="#saw"><b>01</b>What I saw</a></li><li><a href="#lever2"><b>02</b>The bold one</a></li><li><a href="#plan"><b>03</b>First 90 days</a></li><li><a href="#proof"><b>04</b>Why me</a></li></ul>
+</div>
+<div class="stage">
+<div class="hseg" role="group" aria-label="Compare with today"><button data-p="old" aria-pressed="false">Lune today</button><button data-p="new" aria-pressed="true">Redesigned</button></div>
+<div class="panel" id="pNew"><div class="dev lnx" aria-label="Lune enrichment demo, interactive">
+<div class="bar5"><b>Your bank app · November</b><span class="cap">concept</span></div>
+<div class="row5" id="lnV"><button class="c5" aria-pressed="true" data-v="0">Raw</button><button class="c5" aria-pressed="false" data-v="1">With Lune</button></div>
+<div id="lnL" class="ln-list"></div>
+<p class="ln-sum" id="lnS" aria-live="polite"></p>
+<div class="ln-try"><label for="lnIn" class="mut">Try a string</label><div class="ln-tr"><input id="lnIn" value="CAREEM RIDE 2291 DXB" autocomplete="off"><button class="c5" id="lnGo">Enrich</button></div><p id="lnOut" class="ln-out" aria-live="polite"></p></div>
+</div>
+<p class="legend5">Example strings and amounts. The demo matches a few known merchants in the browser; the real answer would come from the Enrich API, 0.5 ms average per Lune.</p></div>
+<div class="panel today" id="pOld" hidden><img src="today.jpg" alt="Lune homepage on a phone today, 29 November 2026" width="390" height="844" decoding="async"><p class="note">Today: three strong numbers and Schedule a Demo. The thing Lune does, turning a raw string into a merchant, isn’t something a visitor can try.</p></div>
+<details class="how"><summary>How it works, and where the numbers come from</summary><h2>Let the buyer watch one transaction change.</h2>
+<p>A product lead at a bank already knows their statement is hard to read. What they need to believe is that Lune fixes it on their kind of data, in their market, without a project. Numbers like 1.5bn transactions and 99% coverage help, but they don’t show the moment the customer sees “Carrefour, Groceries” instead of “POS 482911 CRF MOE”.</p>
+<p>So the hero is a statement. One tap flips it from raw to enriched: names, logos, categories, and the recurring payments picked out. Then the visitor types a string from their own app. That’s the demo, before the demo is booked.</p>
+<p class="note">1.5bn+ transactions a year, 0.5 ms, 99% categorisation coverage, merchant names in multiple languages, logos, 121+ consumer sub-categories and subscription identification are from lunedata.io, read 29 Nov 2026. The demo design is my proposal.</p></details>
+</div>
+</section>
+<svg class="pen" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 120 5, 240 11, 380 8 S 640 6, 760 9 S 920 7, 998 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+<section class="ch" id="saw"><div class="ch-head"><p class="ch-num">01 · What I saw</p><h2>The product is described, not shown.</h2></div><div class="ev"><div class="shot"><img src="ev-ln-home.jpg" alt="Lune homepage stats with 1.5 bn+ circled in red" width="390" height="844" loading="lazy" decoding="async"><div><p class="label">lunedata.io, phone, 29 Nov</p><ol class="marks"><li><span aria-hidden="true">1</span><p><i>1.5 bn+ transactions annually.</i> Impressive, and abstract. A buyer can’t feel a billion transactions. They can feel one.</p></li></ol></div></div><div class="shot"><img src="ev-ln-api.jpg" alt="Lune Enrich page with Merchant Name and Merchant Logo circled in red" width="390" height="844" loading="lazy" decoding="async"><div><p class="label">lunedata.io/products/enrich, phone</p><ol class="marks"><li><span aria-hidden="true">1</span><p><i>Merchant Name.</i> Shown as an icon and a label, not on a transaction.</p></li><li><span aria-hidden="true">2</span><p><i>Merchant Logo.</i> Same. The before and after is the strongest thing you have, and it isn’t on the page.</p></li></ol></div></div></div>
+<p class="callout">Every bank PM has a screenshot of their ugliest statement line. Let them paste it.</p></section>
+<svg class="pen" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 120 5, 240 11, 380 8 S 640 6, 760 9 S 920 7, 998 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+<section class="ch" id="lever2"><div class="ch-head"><p class="ch-num">02 · The bold one</p><h2>Show what enriched data is worth to the customer.</h2></div><div class="lever2">
+<div class="dev lnx" aria-label="Month in review built on enriched data, interactive">
+<div class="bar5"><b>Your November</b><span class="cap">concept</span></div>
+<div class="row5" id="lnM"><button class="c5" aria-pressed="false" data-m="0">Sep</button><button class="c5" aria-pressed="false" data-m="1">Oct</button><button class="c5" aria-pressed="true" data-m="2">Nov</button></div>
+<div id="lnC" class="ln-cat"></div>
+<div class="card5 ln-nudge" id="lnN"></div>
+</div>
+<div>
+<span class="tag">Lever two · the bold one</span>
+<h2>A month in review the bank can ship in a sprint.</h2>
+<p>Enrichment is the plumbing. What the bank’s customer sees is the month: where the money went, which subscriptions they pay, one nudge that’s actually about them. That’s Engage, and it’s what makes the bank’s PM a hero internally.</p>
+<p>Put this next to the raw-to-enriched demo, and the pitch moves from “cleaner data” to “a feature your customers open every month”.</p>
+<p class="note">Example customer and amounts. Tap the months.</p>
+</div>
+</div></section>
+<svg class="pen" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 120 5, 240 11, 380 8 S 640 6, 760 9 S 920 7, 998 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+<section class="ch" id="plan"><div class="ch-head"><p class="ch-num">03 · My first 90 days</p><h2>What I’d do as your PM.</h2></div><div class="days"><div class="day"><h3>Days 1 to 30</h3><p class="big2">Learn how banks decide.</p><ul><li>Pipeline: visit, demo booked, sandbox key, first enriched call, contract</li><li>5 calls with bank PMs who chose Lune, 5 who didn’t</li><li>Time from sandbox key to first production call</li><li>Which product, Enrich, Engage or Target, starts most deals</li></ul></div><div class="day"><h3>Days 31 to 60</h3><p class="big2">Make the demo self-serve.</p><ul><li>Raw-to-enriched statement in the hero</li><li>Try your own string, with a rate-limited live call</li><li>Sandbox key without a call, for developers</li></ul></div><div class="day"><h3>Days 61 to 90</h3><p class="big2">Sell the feature, not the data.</p><ul><li>Month-in-review template for Engage</li><li>Before and after kit a PM can take to their steering committee</li><li>Case study page per market</li></ul></div></div>
+<p class="label" style="margin-top:48px">Experiment backlog, in the order I’d run them</p>
+<div class="bl"><div class="bl-head" aria-hidden="true"><span>#</span><span>If we change this, I expect this, because</span><span>Measured by</span><span>Ship it if</span></div><div class="bl-row"><span class="id">L1</span><p><span class="k">Hypothesis</span>If the hero flips a real-looking statement from raw to enriched, more visitors book a demo, because they’ve seen the result.</p><p><span class="k">Measured by</span>Visit to demo booked</p><p><span class="k">Ship it if</span>+20% relative</p></div><div class="bl-row"><span class="id">L2</span><p><span class="k">Hypothesis</span>If visitors can enrich a string of their own, more demos come from qualified bank teams.</p><p><span class="k">Measured by</span>Demos from target accounts</p><p><span class="k">Ship it if</span>+15% relative</p></div><div class="bl-row"><span class="id">L3</span><p><span class="k">Hypothesis</span>If developers get a sandbox key without a call, time to first enriched call drops.</p><p><span class="k">Measured by</span>Days from sign-up to first API call</p><p><span class="k">Ship it if</span>−50% relative</p></div><div class="bl-row"><span class="id">L4</span><p><span class="k">Hypothesis</span>If the pitch shows a month-in-review feature, more Enrich deals include Engage.</p><p><span class="k">Measured by</span>Deals with Engage attached</p><p><span class="k">Ship it if</span>+10 points</p></div></div>
+<p class="note" style="margin-top:16px">All proposals. The bars are starting guesses; I’d reset each one against your real baseline in week one, before anything ships.</p></section>
+<svg class="pen" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 120 5, 240 11, 380 8 S 640 6, 760 9 S 920 7, 998 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+<section class="ch" id="proof"><div class="ch-head"><p class="ch-num">04 · Why me</p><h2>I’ve moved these numbers before.</h2><p class="lede">The core of my last job: find what a new user does in their first days, then change the product so more of them do it.</p></div><div class="proof" id="proofgrid"><div class="pf"><p class="n">69<i>→</i>80%</p><p class="l">Activation, with the product team</p></div><div class="pf"><p class="n"><i>−</i>17%</p><p class="l">90-day churn</p></div><div class="pf"><p class="n">3.5M<i>+</i></p><p class="l">Users on the app</p></div><div class="pf"><p class="n">20<i>→</i>22.2%</p><p class="l">DAU/MAU, up 11%</p></div><div class="pf"><p class="n">3.2<i>→</i>3.6</p><p class="l">Sessions per user, 180-day view</p></div><div class="pf"><p class="n"><i>+</i>21%</p><p class="l">In-app sharing after streak cards</p></div><div class="pf"><p class="n">11,000<i>+</i></p><p class="l">User testimonials, built into a research base</p></div><div class="pf"><p class="n">2<i>×</i></p><p class="l">Registrations at 60% lower CPA, Isha Insight</p></div></div>
+<p class="note" style="margin-top:16px">Miracle of Mind, Nov 2025 to Jul 2026, where I was Head of Growth and ran a pod across marketing, product, analytics and engineering. These are my numbers from my CV, not a forecast for you.</p>
+<p class="label" style="margin-top:48px">Things I’ve built and shipped myself, with AI coding agents</p>
+<div class="vault"><a href="/vault/mehfil-ghazal/"><span>Mehfil<small>A ghazal player with a live listen-together link</small></span></a><a href="/after-dark/"><span>Afterdark<small>What to watch tonight, 1.3M IMDb titles ranked in the browser</small></span></a><a href="/vault/product-youtube/"><span>The Product YouTube<small>252 vetted product talks, built into playlists</small></span></a><a href="/vault/the-humbler/"><span>The Humbler<small>Your “original” idea, traced to the oldest text that said it</small></span></a></div></section>
+<svg class="pen" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 120 5, 240 11, 380 8 S 640 6, 760 9 S 920 7, 998 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+<section class="cta"><p class="label" style="color:#B9AE9C">Lune team, the ask</p><h2>15 minutes, and I’ll walk you through it.</h2>
+<p>If any of this is wrong, I’d like to know which part. If some of it is right, I’d like to build it with you.</p>
+<a class="btn" href="mailto:hello@jatinbhatt.me?subject=Lune%3A%2015%20minutes">Write to Jatin</a>
+<p class="note" style="margin-top:24px">Or reply to my email. hello@jatinbhatt.me</p></section>
+
+</main>
+<footer>
+<p>Jatin Bhatt</p>
+<div class="foot-links"><a href="/">jatinbhatt.me</a><a href="mailto:hello@jatinbhatt.me">hello@jatinbhatt.me</a></div>
+<p class="note">Screenshots and facts about Lune come from its public site, app listing and reviews, read on 28 and 29 November 2026. Red marks are mine. Anything marked example or proposal is mine, not yours. I have none of your data.</p>
+</footer>
+<script>
+(function(){
+const D=document.querySelector("#pNew .dev.lnx");if(!D)return;let v=0;
+const T=[["POS 482911 CRF MOE DUBAI AE","Carrefour","Groceries · Supermarket","312.40",0,"#1e40af"],["TALABAT*ORDER 88213 DUBAI","talabat","Food & drink · Delivery","68.50",0,"#c2410c"],["ENOC 1043 AL QUOZ","ENOC","Transport · Fuel","120.00",0,"#15803d"],["NETFLIX.COM 866-579-7172 NL","Netflix","Entertainment · Streaming","56.00",1,"#b91c1c"],["DEWA ONLINE PAYMENT","DEWA","Bills · Utilities","445.20",1,"#0e7490"]];
+function draw(){document.getElementById("lnL").innerHTML=T.map(t=>'<div class="ln-r"><span class="lg" style="'+(v?"background:"+t[5]+";color:#fff":"")+'">'+(v?t[1][0].toUpperCase():"?")+'</span><span class="t">'+(v?'<b>'+t[1]+'</b><span>'+t[2]+'</span>'+(t[4]?' <span class="ln-rec">· Recurring</span>':''):'<span class="raw">'+t[0]+'</span>')+'</span><span class="am">'+t[3]+'</span></div>').join("");
+ document.getElementById("lnS").textContent=v?"5 of 5 recognised. 2 recurring payments found, AED 501.20 a month.":"What a customer sees today."}
+D.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.v){v=+b.dataset.v;D.querySelectorAll("#lnV .c5").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()}
+ if(b.id=="lnGo")enrich()});
+const K=[["CAREEM","Careem","Transport · Ride-hailing"],["CRF","Carrefour","Groceries · Supermarket"],["CARREFOUR","Carrefour","Groceries · Supermarket"],["TALABAT","talabat","Food & drink · Delivery"],["NOON","noon","Shopping · Online marketplace"],["AMAZON","Amazon","Shopping · Online marketplace"],["ENOC","ENOC","Transport · Fuel"],["ADNOC","ADNOC","Transport · Fuel"],["NETFLIX","Netflix","Entertainment · Streaming"],["SPOTIFY","Spotify","Entertainment · Music"],["DEWA","DEWA","Bills · Utilities"],["STARBUCKS","Starbucks","Food & drink · Coffee"],["LULU","Lulu Hypermarket","Groceries · Hypermarket"],["UBER","Uber","Transport · Ride-hailing"],["ETISALAT","e&","Bills · Telecom"],["DU ","du","Bills · Telecom"]];
+function enrich(){const s=(document.getElementById("lnIn").value||"").toUpperCase()+" ";const k=K.find(x=>s.includes(x[0]));const o=document.getElementById("lnOut");
+ o.innerHTML=k?'<b>'+k[1]+'</b> · '+k[2]:"Not in this little demo. The Enrich API would answer this in about half a millisecond."}
+document.getElementById("lnIn").addEventListener("keydown",e=>{if(e.key=="Enter")enrich()});
+draw();enrich();
+const M=[[["Groceries",1180],["Bills",620],["Food & drink",540],["Transport",410]],[["Groceries",1240],["Bills",640],["Food & drink",610],["Transport",450]],[["Groceries",1302],["Bills",501],["Food & drink",748],["Transport",530]]];
+const N=['<p><b>A typical month.</b> Groceries were your biggest spend, at AED 1,180.</p>','<p><b>Steady month.</b> Food & drink up AED 70 on September.</p>','<p><b>Food & drink is up 23% on October.</b> Mostly delivery on weeknights.</p><p class="mut" style="margin:0">Set a weekly delivery budget?</p>'];
+const MM=document.getElementById("lnM");
+function m(i){document.getElementById("lnC").innerHTML=M[i].map(x=>'<p><span>'+x[0]+'</span><i style="width:'+(x[1]/1400*100)+'%"></i><b>AED '+x[1].toLocaleString("en-US")+'</b></p>').join("");document.getElementById("lnN").innerHTML=N[i]}
+MM&&MM.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;MM.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));m(+b.dataset.m)});m(2);
+})();
+
+(function(){const g=document.querySelector(".hseg");if(!g)return;g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const n=b.dataset.p=="new";document.getElementById("pNew").hidden=!n;document.getElementById("pOld").hidden=n;g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))})})();
+
+(function(){var p=document.getElementById("proofgrid");if(!p)return;if(!("IntersectionObserver" in window)){p.classList.add("in");return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){p.classList.add("in");o.disconnect()}},{threshold:.2});o.observe(p)})();
+</script>
+</body></html>
