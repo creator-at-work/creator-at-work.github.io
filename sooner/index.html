@@ -2,8 +2,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Sooner: how much sooner?</title>
-<meta name="description" content="A concept for Sooner by Jatin Bhatt.">
+<title>Sooner: give every renter a date</title>
+<meta name="description" content="A proposal for Sooner by Jatin Bhatt.">
 <meta name="theme-color" content="#F3EDE2">
 <link rel="icon" href="/favicon.ico">
 <link rel="preload" href="/fonts/fraunces-roman.woff2" as="font" type="font/woff2" crossorigin>
@@ -80,6 +80,88 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .toast{font-family:var(--mono);font-size:14px;color:var(--muted);min-height:24px;margin:8px 0 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:-1px;padding:0}
 
+p{max-width:31em}
+.lede{max-width:30em}
+.top{position:sticky;top:0;z-index:5;background:rgba(243,237,226,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid transparent}
+.intro{max-width:760px;padding:56px 0 24px}
+.hero-h{font-size:clamp(40px,8.4vw,76px);line-height:1.02;font-weight:340;letter-spacing:-0.02em}
+.hero-h em{font-style:italic;color:var(--pen)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.toc a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--rule);border-radius:999px;font-family:var(--mono);font-size:14px;color:var(--ink);text-decoration:none;background:var(--paper-2)}
+.toc a b{font-weight:500;color:var(--pen)}
+.ch{scroll-margin-top:72px}
+.ch-head{max-width:760px;margin:0 0 32px}
+.ch-num{font-family:var(--mono);font-size:14px;color:var(--pen);margin:0 0 8px}
+.ch-head h2{font-size:clamp(28px,4.6vw,40px);line-height:1.1;font-weight:360}
+.ev{display:grid;gap:40px}
+@media(min-width:900px){.ev{grid-template-columns:1fr 1fr;gap:56px}}
+.shot{display:grid;gap:20px;align-items:start}
+@media(min-width:600px){.shot{grid-template-columns:minmax(0,240px) minmax(0,1fr)}}
+.shot img{display:block;width:100%;max-width:280px;height:auto;border-radius:28px;border:1px solid var(--rule);box-shadow:0 1px 0 var(--rule),0 18px 40px -24px rgba(28,25,21,.35);background:#fff}
+.marks{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.marks li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}
+.marks li>span{width:28px;height:28px;border-radius:50%;background:var(--pen);color:#fff;font-family:var(--mono);font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.marks p{margin:0}
+.marks .src{font-family:var(--mono);font-size:14px;color:var(--muted);display:block;margin-top:4px}
+.revs{display:grid;gap:16px;margin-top:40px}
+@media(min-width:900px){.revs{grid-template-columns:repeat(3,1fr)}}
+.rev{margin:0;background:var(--paper-2);border:1px solid var(--rule);border-radius:20px;padding:20px}
+.revs[style*="1fr"]{max-width:640px}
+.rev blockquote{margin:0 0 12px;font-size:17px;line-height:1.5}
+.rev figcaption{font-family:var(--mono);font-size:14px;color:var(--muted)}
+.rev .r1{color:var(--pen)}
+.callout{border-left:3px solid var(--pen);padding:4px 0 4px 20px;margin:32px 0 0;max-width:32em;font-size:20px;line-height:1.45}
+.lever2{display:grid;gap:32px;align-items:start}
+@media(min-width:960px){.lever2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
+.lever2>*{min-width:0}
+.phone{background:var(--paper-2);border:1px solid var(--rule);border-radius:36px;padding:28px 22px;max-width:360px;box-shadow:0 24px 48px -32px rgba(28,25,21,.4)}
+.ph-h{font-size:26px;line-height:1.15;margin:0 0 8px;font-weight:380;text-wrap:balance}
+.ph-s{font-size:16px;color:var(--ink-2);margin:0 0 16px}
+.tl{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--rule);font-size:16px}
+.tl li b{font-family:var(--mono);font-weight:500;font-size:14px;color:var(--muted)}
+.tl li.hot b{color:var(--pen)}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:999px;padding:2px;margin:0 0 8px}
+.seg button{appearance:none;font:inherit;font-size:15px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:899px){.days{grid-template-columns:1fr}}
+.day{background:var(--paper-2);border:1px solid var(--rule);border-radius:24px;padding:24px}
+.day h3{font-family:var(--mono);font-weight:500;font-size:14px;color:var(--pen);margin:0 0 8px}
+.day p.big2{font-size:22px;line-height:1.25;margin:0 0 12px}
+.day ul{margin:0;padding-left:18px;font-size:16px}
+.day li{margin:0 0 8px}
+.bl{display:grid;gap:12px;margin-top:32px}
+.bl-row{display:grid;gap:8px 24px;background:var(--paper-2);border:1px solid var(--rule);border-radius:20px;padding:20px}
+@media(min-width:900px){.bl-row{grid-template-columns:56px 1.6fr 1fr 1fr;align-items:start}.bl-head{display:grid!important}}
+.bl-head{display:none;grid-template-columns:56px 1.6fr 1fr 1fr;gap:24px;padding:0 20px;font-family:var(--mono);font-size:14px;color:var(--muted)}
+.bl-row .id{font-family:var(--mono);font-size:14px;color:var(--pen)}
+.bl-row p{margin:0;font-size:16px}
+.bl-row .k{font-family:var(--mono);font-size:14px;color:var(--muted);display:block}
+@media(min-width:900px){.bl-row .k{display:none}}
+.proof{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:24px;overflow:hidden}
+@media(min-width:900px){.proof{grid-template-columns:repeat(4,1fr)}}
+.pf{background:var(--paper-2);padding:20px;opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.proof.in .pf{opacity:1;transform:none}
+.proof.in .pf:nth-child(2){transition-delay:.06s}.proof.in .pf:nth-child(3){transition-delay:.12s}.proof.in .pf:nth-child(4){transition-delay:.18s}.proof.in .pf:nth-child(5){transition-delay:.24s}.proof.in .pf:nth-child(6){transition-delay:.3s}.proof.in .pf:nth-child(7){transition-delay:.36s}.proof.in .pf:nth-child(8){transition-delay:.42s}
+@media (prefers-reduced-motion:reduce){.pf{opacity:1;transform:none}}
+.pf .n{font-size:clamp(28px,4vw,40px);line-height:1;font-weight:340;letter-spacing:-0.02em;margin:0 0 8px}
+.pf .n i{color:var(--pen);font-style:normal}
+.pf .l{font-family:var(--mono);font-size:14px;line-height:1.45;color:var(--muted);margin:0}
+.vault{display:grid;gap:0;margin-top:32px;border-top:1px solid var(--rule)}
+@media(min-width:900px){.vault{grid-template-columns:repeat(2,1fr);column-gap:48px}}
+.vault a{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;min-height:56px;padding:12px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.vault a span{font-size:18px}
+.vault a small{display:block;font-family:var(--mono);font-size:14px;color:var(--muted)}
+.vault a::after{content:"";width:10px;height:10px;border-top:2px solid var(--pen);border-right:2px solid var(--pen);transform:rotate(45deg)}
+.cta{background:var(--ink);color:var(--paper);border-radius:32px;padding:40px 28px;margin-top:8px}
+@media(min-width:900px){.cta{padding:56px}}
+.cta h2{color:var(--paper);font-size:clamp(30px,5vw,48px);font-weight:340;margin:0 0 16px}
+.cta p{color:#D8CDBB}
+.cta .btn{background:var(--paper);color:var(--ink);display:inline-flex;align-items:center;text-decoration:none;margin-top:8px}
+.cta .note{color:#B9AE9C}
+.tag{display:inline-block;font-family:var(--mono);font-size:14px;color:var(--pen);border:1px solid var(--pen);border-radius:999px;padding:2px 10px;margin:0 0 12px}
+
 .sn .label{margin:0 0 16px}
 .sn-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:24px 0 16px}
 .sn-head span:last-child{font-size:22px}
@@ -93,14 +175,23 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <body>
 <header class="top"><a href="/">Jatin Bhatt</a><span>for Sooner</span></header>
 <main>
-
 <section class="intro">
-<p class="kicker">A concept for Sooner</p>
-<h1>How much sooner?</h1>
-<p class="lede">The name is a promise about time. So I'd let every renter see their own: the months they save by putting down 10% instead of 20%.</p>
+<p class="kicker">For Mohammed and the Sooner team, from Jatin Bhatt</p>
+<h1 class="hero-h">Give every renter <em>a date</em>, not a maybe.</h1>
+<p class="lede">You already sell time: “two years away, moved in four months”. I’d put that sentence in every visitor’s hands, then follow up on the people who aren’t ready yet. Here’s what I saw, two things I’d build, and my first 90 days.</p>
+<ul class="toc"><li><a href="#saw"><b>01</b>What I saw</a></li><li><a href="#lever1"><b>02</b>Try lever one</a></li><li><a href="#lever2"><b>03</b>The bold one</a></li><li><a href="#plan"><b>04</b>First 90 days</a></li><li><a href="#proof"><b>05</b>Why me</a></li></ul>
 </section>
-
-<section class="build">
+<svg class="pen" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 120 5, 240 11, 380 8 S 640 6, 760 9 S 920 7, 998 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+<section class="ch" id="saw"><div class="ch-head"><p class="ch-num">01 · What I saw</p><h2>Your best line is a time, and it’s halfway down.</h2></div><div class="ev"><div class="shot"><img src="ev-sn-home.jpg" alt="Sooner's mobile homepage today, with the eligibility line and About 2 minutes circled in red" width="390" height="844" loading="lazy" decoding="async"><div><p class="label">joinsooner.com, phone, 28 Nov</p><ol class="marks"><li><span aria-hidden="true">1</span><p>The first filter on the page: salaried, UAE-based, AED 25K a month or more. Clear and honest. It also means a lot of first visits end here.</p></li><li><span aria-hidden="true">2</span><p><i>About 2 minutes. No credit impact.</i> A strong promise, and it’s in small grey type under the button.</p></li></ol></div></div><div>
+<p class="label">Your own homepage, halfway down</p>
+<div class="revs" style="margin-top:12px;grid-template-columns:1fr">
+<figure class="rev"><blockquote>&ldquo;We had the 10% saved and thought we were two years away. We moved in four months later.&rdquo;</blockquote><figcaption>Testimonial on joinsooner.com</figcaption></figure>
+<figure class="rev"><blockquote>&ldquo;From budget check to keys took nine weeks.&rdquo;</blockquote><figcaption>Testimonial on joinsooner.com</figcaption></figure>
+</div>
+<p class="callout">Your best sales line is a time: “two years away, moved in four months”. Your hero slider already shows the money, AED 500K down without Sooner and half that with. It stops one step short of the date.</p>
+</div></div></section>
+<svg class="pen" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 120 5, 240 11, 380 8 S 640 6, 760 9 S 920 7, 998 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+<section class="ch" id="lever1"><div class="ch-head"><p class="ch-num">02 · Lever one</p><h2>Your slider shows the money. Add the date.</h2></div><section class="build">
 <div class="sheet sn" aria-label="Calculator, interactive">
 <p class="label">Sooner, concept</p>
 <div class="field"><div class="row"><label for="snP">Home price</label><output id="snPo" for="snP"></output></div><input type="range" id="snP" min="1000000" max="5000000" step="50000" value="2500000"></div>
@@ -113,49 +204,52 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 </div>
 </div>
 <div>
-<p class="label">Why this, of everything on your site</p>
-<h2>Your best line is a buyer's quote.</h2>
-<blockquote class="q">"We had the 10% saved and thought we were two years away. We moved in four months later."</blockquote>
-<p>That's on your homepage, halfway down. The calculator lets every visitor run that sentence with their own numbers, in the first scroll.</p>
-<p class="note">Sooner's own numbers: 10% down instead of 20%, closing fees up to about 7.9% of the price, support at a fixed 7% a year over 12 to 60 months, salary AED 25K a month or more. Savings growth and fee changes ignored. A concept, not advice.</p>
+<span class="tag">Lever one · try it</span><p class="label">Why this, of everything on your site</p>
+<h2>Your best line is a buyer’s quote.</h2>
+<blockquote class="q">“We had the 10% saved and thought we were two years away. We moved in four months later.”</blockquote>
+<p>That’s on your homepage, halfway down. The calculator lets every visitor run that sentence with their own numbers, in the first scroll.</p>
+<p class="note">Sooner’s own numbers: 10% down instead of 20%, closing fees up to about 7.9% of the price, support at a fixed 7% a year over 12 to 60 months, salary AED 25K a month or more. Savings growth and fee changes ignored. A concept, not advice.</p>
 </div>
-</section>
-
+</section></section>
 <svg class="pen" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 120 5, 240 11, 380 8 S 640 6, 760 9 S 920 7, 998 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
-
-<section class="ba">
-<figure><div class="phone"><p class="label">Today, an applicant who doesn't qualify</p><p class="ph-h">Not eligible yet.</p><p class="ph-s">A dead end. My guess at today's flow; I couldn't see past the eligibility check.</p></div>
-<figcaption><p class="label">Assumed today</p><p>Some of the 9,000 applications your November release mentions won't qualify today. They've already told you where they want to live and what they earn.</p></figcaption></figure>
-<figure><div class="phone"><p class="label">Concept</p><p class="ph-h" id="snNot">You're 9 months away.</p><p class="ph-s" id="snNotS">At AED 15K a month, you'll have your 18% by August 2027. We'll check in then, with homes in your budget.</p><button class="btn">Keep my place</button></div>
-<figcaption><p class="label">Concept</p><p>A date instead of a no. The same maths as the calculator, sent back to them when the date comes.</p></figcaption></figure>
-</section>
-
-<svg class="pen" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 120 5, 240 11, 380 8 S 640 6, 760 9 S 920 7, 998 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
-
-<section class="why"><div>
-<p class="label">Where my view comes from</p>
-<h2>I've seen this move a number before.</h2>
-<p>I ran growth at Miracle of Mind, Isha Foundation's meditation app, over 3.5M users. With product and engineering, we redesigned a new user's first 72 hours. The first useful moment moved to the very start, inside registration.</p>
+<section class="ch" id="lever2"><div class="ch-head"><p class="ch-num">03 · Lever two</p><h2>The people who don’t qualify today are next year’s buyers.</h2></div><div class="lever2">
+<div class="phone" aria-label="Not yet screen, linked to the calculator above">
+<p class="label">Sooner, concept · someone who isn’t ready yet</p>
+<p class="ph-h" id="snNot" aria-live="polite">You’re 9 months away.</p>
+<p class="ph-s" id="snNotS"></p>
+<ol class="tl" id="s2T"></ol>
+<button class="btn" id="s2B" style="margin-top:16px">Keep my place</button>
+<p class="toast" id="s2Toast" aria-live="polite"></p>
 </div>
-<div class="bars" role="img" aria-label="Activation at Miracle of Mind went from 69% to 80%">
-<div class="bar-row"><p class="t">Activation, before</p><div class="bar a" style="width:69%">69%</div></div>
-<div class="bar-row"><p class="t">Activation, after</p><div class="bar b" style="width:80%">80%</div></div>
-<p class="note">90-day churn fell 17% too. These are my numbers, not yours: the method carries over, the result has to be earned again.</p>
+<div>
+<span class="tag">Lever two · the bold one</span>
+<h2>Turn “not yet” into a date in your pipeline.</h2>
+<p>Someone who checks their budget and falls short has just told you the price they want, what they’ve saved and what they put away each month. That’s the warmest lead you’ll ever get, a few months early.</p>
+<p>Give them a date. Then show up on that date with homes in their budget, and with a broker from your programme if they want one. The 10% you cover becomes something they plan around, not something they qualify for once.</p>
+<p class="note">Move the sliders in lever one; this screen follows. Months are counted to 10% down plus about 8% closing costs, from your published figures. Your apply flow past the budget check is something I couldn’t see, so “today” isn’t shown here.</p>
+</div>
 </div></section>
-
 <svg class="pen" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 120 5, 240 11, 380 8 S 640 6, 760 9 S 920 7, 998 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
-
-<section class="test">
-<p class="label">How I'd test it</p>
-<h2>Calculator above the fold for half your visitors.</h2>
-<p>Measure applications started, and how many "not yet" applicants come back by their date. Assumption to check first: that a real share of applicants are ineligible today. Your funnel will show the share.</p>
-</section>
+<section class="ch" id="plan"><div class="ch-head"><p class="ch-num">04 · My first 90 days</p><h2>What I’d do as your PM.</h2></div><div class="days"><div class="day"><h3>Days 1 to 30</h3><p class="big2">Find where the yes turns into a no.</p><ul><li>Map every drop from homepage to budget check to pre-approval to keys</li><li>Size the ‘not yet’ group: how many are short on savings, not salary</li><li>Call 15 people who stopped after the budget check</li><li>Measure time from pre-approval to first viewing</li></ul></div><div class="day"><h3>Days 31 to 60</h3><p class="big2">Ship the date.</p><ul><li>Savings inputs and a ‘months sooner’ answer on the hero slider, for half of visitors</li><li>‘You’re N months away’ screen and a dated follow-up for the rest</li><li>Weekly cohort read: budget checks, pre-approvals, viewings</li></ul></div><div class="day"><h3>Days 61 to 90</h3><p class="big2">Shorten budget-to-keys.</p><ul><li>Viewings booked inside the pre-approval screen</li><li>Broker hand-off for dated leads as they come due</li><li>A target for median days from budget check to keys, published internally</li></ul></div></div>
+<p class="label" style="margin-top:48px">Experiment backlog, in the order I’d run them</p>
+<div class="bl"><div class="bl-head" aria-hidden="true"><span>#</span><span>If we change this, I expect this, because</span><span>Measured by</span><span>Ship it if</span></div><div class="bl-row"><span class="id">S1</span><p><span class="k">Hypothesis</span>If the hero slider also asks what they’ve saved and answers in months, more visitors start a budget check, because they see their own date before the form.</p><p><span class="k">Measured by</span>Budget checks started per visitor</p><p><span class="k">Ship it if</span>+15% relative, no fall in pre-approval rate</p></div><div class="bl-row"><span class="id">S2</span><p><span class="k">Hypothesis</span>If short-on-savings visitors get a date instead of a no, a real share come back and buy, because the date keeps the plan alive.</p><p><span class="k">Measured by</span>Return rate of dated leads at their date</p><p><span class="k">Ship it if</span>10%+ of dated leads re-apply within 30 days of the date</p></div><div class="bl-row"><span class="id">S3</span><p><span class="k">Hypothesis</span>If a viewing can be booked from the pre-approval screen, the gap to first viewing shrinks, because momentum is highest right there.</p><p><span class="k">Measured by</span>Median days, pre-approval to viewing</p><p><span class="k">Ship it if</span>Down by a third</p></div><div class="bl-row"><span class="id">S4</span><p><span class="k">Hypothesis</span>If the ‘about 2 minutes’ line moves into the button, more people start, because time is the objection.</p><p><span class="k">Measured by</span>Click-through on the main button</p><p><span class="k">Ship it if</span>+5% relative</p></div></div>
+<p class="note" style="margin-top:16px">All proposals. The bars are starting guesses; I’d reset each one against your real baseline in week one, before anything ships.</p></section>
+<svg class="pen" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 120 5, 240 11, 380 8 S 640 6, 760 9 S 920 7, 998 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+<section class="ch" id="proof"><div class="ch-head"><p class="ch-num">05 · Why me</p><h2>I’ve moved these numbers before.</h2><p class="lede">The core of my last job: find what a new user does in their first days, then change the product so more of them do it.</p></div><div class="proof" id="proofgrid"><div class="pf"><p class="n">69<i>→</i>80%</p><p class="l">Activation, with the product team</p></div><div class="pf"><p class="n"><i>−</i>17%</p><p class="l">90-day churn</p></div><div class="pf"><p class="n">3.5M<i>+</i></p><p class="l">Users on the app</p></div><div class="pf"><p class="n">20<i>→</i>22.2%</p><p class="l">DAU/MAU, up 11%</p></div><div class="pf"><p class="n">3.2<i>→</i>3.6</p><p class="l">Sessions per user, 180-day view</p></div><div class="pf"><p class="n"><i>+</i>21%</p><p class="l">In-app sharing after streak cards</p></div><div class="pf"><p class="n">11,000<i>+</i></p><p class="l">User testimonials, built into a research base</p></div><div class="pf"><p class="n">2<i>×</i></p><p class="l">Registrations at 60% lower CPA, Isha Insight</p></div></div>
+<p class="note" style="margin-top:16px">Miracle of Mind, Isha Foundation’s meditation app, Nov 2025 to Jul 2026, where I was Head of Growth. These are my numbers from my CV, not a forecast for you.</p>
+<p class="label" style="margin-top:48px">Things I’ve built and shipped myself, with AI coding agents</p>
+<div class="vault"><a href="/vault/mehfil-ghazal/"><span>Mehfil<small>A ghazal player with a live listen-together link</small></span></a><a href="/after-dark/"><span>Afterdark<small>What to watch tonight, 1.3M IMDb titles ranked in the browser</small></span></a><a href="/vault/product-youtube/"><span>The Product YouTube<small>252 vetted product talks, built into playlists</small></span></a><a href="/vault/the-humbler/"><span>The Humbler<small>Your “original” idea, traced to the oldest text that said it</small></span></a></div></section>
+<svg class="pen" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 120 5, 240 11, 380 8 S 640 6, 760 9 S 920 7, 998 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+<section class="cta"><p class="label" style="color:#B9AE9C">Mohammed, the ask</p><h2>15 minutes, and I’ll walk you through it.</h2>
+<p>If any of this is wrong, I’d like to know which part. If some of it is right, I’d like to build it with you.</p>
+<a class="btn" href="mailto:hello@jatinbhatt.me?subject=Sooner%3A%2015%20minutes">Write to Jatin</a>
+<p class="note" style="margin-top:24px">Or reply to my email. hello@jatinbhatt.me</p></section>
 
 </main>
 <footer>
 <p>Jatin Bhatt</p>
 <div class="foot-links"><a href="/">jatinbhatt.me</a><a href="mailto:hello@jatinbhatt.me">hello@jatinbhatt.me</a></div>
-<p class="note">Everything about Sooner here comes from its public site, read in November 2026. Anything marked example is made up for the demo. I have none of your data.</p>
+<p class="note">Screenshots and facts about Sooner come from its public site, app listing and reviews, read on 28 and 29 November 2026. Red marks are mine. Anything marked example or proposal is mine, not yours. I have none of your data.</p>
 </footer>
 <script>
 const $=id=>document.getElementById(id);
@@ -183,5 +277,16 @@ function render(){
   $("snNotS").textContent=b===0?"You already have the 18% you need for this home.":"At "+$("snMo").textContent+" a month, you'll have your 18% by "+when(b)+". We'll check in then, with homes in your budget.";
 }
 ["snP","snS","snM"].forEach(i=>$(i).addEventListener("input",render));render();
+
+(function(){const P=document.getElementById("snP"),S=document.getElementById("snS"),M=document.getElementById("snM");
+const mo=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const f=n=>"AED "+Math.round(n).toLocaleString("en-US");
+function r(){const p=+P.value,s=+S.value,m=+M.value,need=p*0.18,gap=Math.max(0,need-s),n=Math.ceil(gap/m);
+const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+n);const when=mo[d.getMonth()]+" "+d.getFullYear();
+document.getElementById("s2T").innerHTML=n<=0?'<li class="hot"><b>Now</b><span>Homes in your budget, viewings this week.</span></li>':['<li><b>Today</b><span>We save your budget and the areas you picked.</span></li>','<li><b>Monthly</b><span>One line: how close you are.</span></li>','<li class="hot"><b>Then</b><span>Homes in your budget, and a broker if you want one.</span></li>'].join("");}
+[P,S,M].forEach(x=>x.addEventListener("input",r));r();
+document.getElementById("s2B").addEventListener("click",()=>{document.getElementById("s2Toast").textContent="Concept only. Nothing was saved."});})();
+
+(function(){var p=document.getElementById("proofgrid");if(!p)return;if(!("IntersectionObserver" in window)){p.classList.add("in");return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){p.classList.add("in");o.disconnect()}},{threshold:.2});o.observe(p)})();
 </script>
 </body></html>
