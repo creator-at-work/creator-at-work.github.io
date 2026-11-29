@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>NorthLadder: a price that holds at the door</title>
+<meta name="description" content="A product concept for NorthLadder by Jatin Bhatt.">
+<meta name="theme-color" content="#F3EDE2">
+<link rel="icon" href="/favicon.ico">
+<link rel="preload" href="/fonts/fraunces-roman.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Fraunces";src:url(/fonts/fraunces-roman.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(/fonts/fraunces-italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(/fonts/plexmono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(/fonts/plexmono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--paper:#F3EDE2;--paper-2:#FBF8F2;--ink:#1C1915;--ink-2:#3A342D;--muted:#5E564C;--rule:#D8CDBB;--grey:#A9A296;
+--accent:#A93E19;--pen:#C42A1C;--serif:"Fraunces","Iowan Old Style",Palatino,Georgia,serif;--mono:"Plex Mono",ui-monospace,Menlo,monospace;
+--ease:cubic-bezier(0.22,1,0.36,1)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.55;
+font-variation-settings:"SOFT" 50,"WONK" 0;-webkit-font-smoothing:antialiased;font-variant-emoji:text;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus,button:focus,input:focus{outline:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.top{max-width:1120px;margin:0 auto;padding:8px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.top a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-size:18px}
+.top span{font-family:var(--mono);font-size:14px;color:var(--muted)}
+main{max-width:1120px;margin:0 auto;padding:0 24px 64px;animation:rise .6s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){main{animation:none}*{transition:none!important}}
+.intro{max-width:680px;padding:48px 0 32px}
+.kicker{font-family:var(--mono);font-size:14px;color:var(--muted);margin:0 0 16px}
+h1{font-weight:360;font-size:clamp(36px,7vw,56px);line-height:1.05;letter-spacing:-0.01em;margin:0 0 24px;text-wrap:balance}
+h2{font-weight:400;font-size:28px;line-height:1.15;margin:0 0 16px;text-wrap:balance}
+p{margin:0 0 16px;text-wrap:pretty;max-width:34em}
+.lede{font-size:22px;line-height:1.45;color:var(--ink-2)}
+.note{font-family:var(--mono);font-size:14px;line-height:1.5;color:var(--muted);max-width:60ch}
+.pen{display:block;width:100%;height:16px;margin:64px 0 48px;color:var(--pen)}
+.build{display:grid;gap:32px;align-items:start}
+@media(min-width:960px){.build{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
+.build>*{min-width:0}
+.label{font-family:var(--mono);font-size:14px;color:var(--muted);margin:0 0 8px}
+.ba{display:grid;gap:32px;grid-template-columns:1fr}
+@media(min-width:720px){.ba{grid-template-columns:1fr 1fr;gap:48px}}
+.ba figure{margin:0;min-width:0}
+.ba img{display:block;width:100%;max-width:320px;height:auto;border-radius:24px;border:1px solid var(--rule)}
+.ba figcaption{margin-top:16px;max-width:36ch}
+.why{display:grid;gap:32px}
+@media(min-width:900px){.why{grid-template-columns:1fr 1fr;gap:64px}}
+.bars{margin:8px 0 0}
+.bar-row{margin:0 0 16px}
+.bar-row .t{font-family:var(--mono);font-size:14px;color:var(--muted);margin:0 0 4px}
+.bar{height:44px;display:flex;align-items:center;justify-content:flex-end;padding:0 12px;font-size:18px;color:var(--ink);transform-origin:left}
+.bar.a{background:#CFC7B8}
+.bar.b{background:var(--pen);color:#fff}
+.test p{max-width:34em}
+footer{max-width:1120px;margin:0 auto;padding:32px 24px 48px;border-top:1px solid var(--rule)}
+footer p{margin:0 0 8px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+.foot-links{display:flex;flex-wrap:wrap;gap:0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;font:inherit;font-size:16px;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn{appearance:none;font:inherit;font-size:18px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:2px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--paper-2);border:2px solid var(--ink);margin-top:-11px}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--paper-2);border:2px solid var(--ink)}
+.field{margin:0 0 16px}
+.field .row{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.field label{font-size:16px;color:var(--ink-2)}
+.field output{font-family:var(--mono);font-size:16px}
+.big{font-size:clamp(40px,8vw,64px);line-height:1;font-weight:340;letter-spacing:-0.02em}
+.sheet{background:var(--paper-2);border:1px solid var(--rule);border-radius:28px;padding:24px}
+@media(min-width:600px){.sheet{padding:32px}}
+.toast{font-family:var(--mono);font-size:14px;color:var(--muted);min-height:24px;margin:8px 0 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:-1px;padding:0}
+
+p{max-width:31em}
+.lede{max-width:30em}
+.top{position:sticky;top:0;z-index:5;background:rgba(243,237,226,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid transparent}
+.intro{max-width:760px;padding:56px 0 24px}
+.hero-h{font-size:clamp(40px,8.4vw,76px);line-height:1.02;font-weight:340;letter-spacing:-0.02em}
+.hero-h em{font-style:italic;color:var(--pen)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.toc a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--rule);border-radius:999px;font-family:var(--mono);font-size:14px;color:var(--ink);text-decoration:none;background:var(--paper-2)}
+.toc a b{font-weight:500;color:var(--pen)}
+.ch{scroll-margin-top:72px}
+.ch-head{max-width:760px;margin:0 0 32px}
+.ch-num{font-family:var(--mono);font-size:14px;color:var(--pen);margin:0 0 8px}
+.ch-head h2{font-size:clamp(28px,4.6vw,40px);line-height:1.1;font-weight:360}
+.ev{display:grid;gap:40px}
+@media(min-width:900px){.ev{grid-template-columns:1fr 1fr;gap:56px}}
+.shot{display:grid;gap:20px;align-items:start}
+@media(min-width:600px){.shot{grid-template-columns:minmax(0,240px) minmax(0,1fr)}}
+.shot img{display:block;width:100%;max-width:280px;height:auto;border-radius:28px;border:1px solid var(--rule);box-shadow:0 1px 0 var(--rule),0 18px 40px -24px rgba(28,25,21,.35);background:#fff}
+.marks{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.marks li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}
+.marks li>span{width:28px;height:28px;border-radius:50%;background:var(--pen);color:#fff;font-family:var(--mono);font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.marks p{margin:0}
+.marks .src{font-family:var(--mono);font-size:14px;color:var(--muted);display:block;margin-top:4px}
+.revs{display:grid;gap:16px;margin-top:40px}
+@media(min-width:900px){.revs{grid-template-columns:repeat(3,1fr)}}
+.rev{margin:0;background:var(--paper-2);border:1px solid var(--rule);border-radius:20px;padding:20px}
+.revs[style*="1fr"]{max-width:640px}
+.rev blockquote{margin:0 0 12px;font-size:17px;line-height:1.5}
+.rev figcaption{font-family:var(--mono);font-size:14px;color:var(--muted)}
+.rev .r1{color:var(--pen)}
+.callout{border-left:3px solid var(--pen);padding:4px 0 4px 20px;margin:32px 0 0;max-width:32em;font-size:20px;line-height:1.45}
+.lever2{display:grid;gap:32px;align-items:start}
+@media(min-width:960px){.lever2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
+.lever2>*{min-width:0}
+.phone{background:var(--paper-2);border:1px solid var(--rule);border-radius:36px;padding:28px 22px;max-width:360px;box-shadow:0 24px 48px -32px rgba(28,25,21,.4)}
+.ph-h{font-size:26px;line-height:1.15;margin:0 0 8px;font-weight:380;text-wrap:balance}
+.ph-s{font-size:16px;color:var(--ink-2);margin:0 0 16px}
+.tl{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--rule);font-size:16px}
+.tl li b{font-family:var(--mono);font-weight:500;font-size:14px;color:var(--muted)}
+.tl li.hot b{color:var(--pen)}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:999px;padding:2px;margin:0 0 8px}
+.seg button{appearance:none;font:inherit;font-size:15px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:899px){.days{grid-template-columns:1fr}}
+.day{background:var(--paper-2);border:1px solid var(--rule);border-radius:24px;padding:24px}
+.day h3{font-family:var(--mono);font-weight:500;font-size:14px;color:var(--pen);margin:0 0 8px}
+.day p.big2{font-size:22px;line-height:1.25;margin:0 0 12px}
+.day ul{margin:0;padding-left:18px;font-size:16px}
+.day li{margin:0 0 8px}
+.bl{display:grid;gap:12px;margin-top:32px}
+.bl-row{display:grid;gap:8px 24px;background:var(--paper-2);border:1px solid var(--rule);border-radius:20px;padding:20px}
+@media(min-width:900px){.bl-row{grid-template-columns:56px 1.6fr 1fr 1fr;align-items:start}.bl-head{display:grid!important}}
+.bl-head{display:none;grid-template-columns:56px 1.6fr 1fr 1fr;gap:24px;padding:0 20px;font-family:var(--mono);font-size:14px;color:var(--muted)}
+.bl-row .id{font-family:var(--mono);font-size:14px;color:var(--pen)}
+.bl-row p{margin:0;font-size:16px}
+.bl-row .k{font-family:var(--mono);font-size:14px;color:var(--muted);display:block}
+@media(min-width:900px){.bl-row .k{display:none}}
+.proof{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:24px;overflow:hidden}
+@media(min-width:900px){.proof{grid-template-columns:repeat(4,1fr)}}
+.pf{background:var(--paper-2);padding:20px;opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.proof.in .pf{opacity:1;transform:none}
+.proof.in .pf:nth-child(2){transition-delay:.06s}.proof.in .pf:nth-child(3){transition-delay:.12s}.proof.in .pf:nth-child(4){transition-delay:.18s}.proof.in .pf:nth-child(5){transition-delay:.24s}.proof.in .pf:nth-child(6){transition-delay:.3s}.proof.in .pf:nth-child(7){transition-delay:.36s}.proof.in .pf:nth-child(8){transition-delay:.42s}
+@media (prefers-reduced-motion:reduce){.pf{opacity:1;transform:none}}
+.pf .n{font-size:clamp(28px,4vw,40px);line-height:1;font-weight:340;letter-spacing:-0.02em;margin:0 0 8px}
+.pf .n i{color:var(--pen);font-style:normal}
+.pf .l{font-family:var(--mono);font-size:14px;line-height:1.45;color:var(--muted);margin:0}
+.vault{display:grid;gap:0;margin-top:32px;border-top:1px solid var(--rule)}
+@media(min-width:900px){.vault{grid-template-columns:repeat(2,1fr);column-gap:48px}}
+.vault a{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;min-height:56px;padding:12px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.vault a span{font-size:18px}
+.vault a small{display:block;font-family:var(--mono);font-size:14px;color:var(--muted)}
+.vault a::after{content:"";width:10px;height:10px;border-top:2px solid var(--pen);border-right:2px solid var(--pen);transform:rotate(45deg)}
+.cta{background:var(--ink);color:var(--paper);border-radius:32px;padding:40px 28px;margin-top:8px}
+@media(min-width:900px){.cta{padding:56px}}
+.cta h2{color:var(--paper);font-size:clamp(30px,5vw,48px);font-weight:340;margin:0 0 16px}
+.cta p{color:#D8CDBB}
+.cta .btn{background:var(--paper);color:var(--ink);display:inline-flex;align-items:center;text-decoration:none;margin-top:8px}
+.cta .note{color:#B9AE9C}
+.tag{display:inline-block;font-family:var(--mono);font-size:14px;color:var(--pen);border:1px solid var(--pen);border-radius:999px;padding:2px 10px;margin:0 0 12px}
+
+.hero4{display:grid;gap:20px;padding:20px 0 8px;align-items:start}
+@media(min-width:960px){.hero4{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;padding:48px 0 16px}.hero4 .h4txt{position:sticky;top:96px}}
+.hero4>*{min-width:0}
+.h4txt .kicker{margin:0 0 8px}
+.h4{font-size:clamp(34px,7.4vw,64px);line-height:1.04;font-weight:340;letter-spacing:-0.02em;margin:0 0 12px;text-wrap:balance}
+.h4 em{font-style:italic;color:var(--pen)}
+.h4sub{font-size:18px;color:var(--ink-2);margin:0 0 4px}
+@media(max-width:959px){.h4txt .toc{display:none}}
+.stage{position:relative}
+.hseg{display:inline-flex;border:1px solid var(--ink);border-radius:999px;padding:2px;margin:0 0 12px;background:var(--paper)}
+.hseg button{appearance:none;font:inherit;font-size:15px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.hseg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.hseg button[data-p="new"][aria-pressed="true"]{background:var(--pen)}
+.panel{animation:pin .45s var(--ease) both}
+@keyframes pin{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+.today img{display:block;width:100%;max-width:380px;height:auto;border-radius:28px;border:1px solid var(--rule);background:#fff;box-shadow:0 24px 48px -32px rgba(28,25,21,.4)}
+.today .note{margin-top:12px}
+.stage .sheet,.stage .device{box-shadow:0 30px 60px -36px rgba(28,25,21,.45)}
+details.how{margin-top:16px;border-top:1px solid var(--rule);padding-top:4px;max-width:560px}
+details.how summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-family:var(--mono);font-size:14px;color:var(--muted);list-style:none}
+details.how summary::-webkit-details-marker{display:none}
+details.how summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--pen);border-bottom:2px solid var(--pen);transform:rotate(-45deg);margin-right:12px;transition:transform .2s}
+details.how[open] summary::before{transform:rotate(45deg)}
+details.how h2{font-size:22px}
+.ch-head .lede{font-size:20px}
+
+.dev{--brand:#1C1915;--brand-ink:#fff;background:#fff;color:#16130f;border:1px solid var(--rule);border-radius:36px;padding:20px 18px 22px;max-width:380px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.45;box-shadow:0 30px 60px -36px rgba(28,25,21,.45)}
+.dev *{font-family:inherit}
+.dev .bar5{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px;font-size:14px;color:#6b645a}
+.dev .bar5 b{color:#16130f;font-weight:650;font-size:15px;letter-spacing:-.01em}
+.dev .cap{display:inline-block;font-size:14px;letter-spacing:.02em;color:#6b645a;border:1px solid #ddd5c8;border-radius:999px;padding:0 8px}
+.dev h3{font-size:24px;line-height:1.15;font-weight:680;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.dev p{margin:0 0 10px;max-width:none}
+.dev .mut{color:#6b645a;font-size:14px}
+.dev .b5{appearance:none;border:0;border-radius:14px;min-height:48px;padding:0 18px;font-size:16px;font-weight:620;background:var(--brand);color:var(--brand-ink);cursor:pointer;width:100%;transition:transform .15s,opacity .2s}
+.dev .b5:active{transform:scale(.98)}
+.dev .b5.ghost{background:transparent;color:#16130f;border:1px solid #d9d1c4}
+.dev .c5{appearance:none;font-size:14px;min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid #d9d1c4;background:#fff;color:#16130f;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.dev .c5[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.dev .row5{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.dev .card5{border:1px solid #ece5d9;border-radius:18px;padding:14px;background:#fbf9f5;margin:0 0 12px}
+.dev .big5{font-size:40px;line-height:1;font-weight:700;letter-spacing:-.03em;margin:4px 0 6px}
+.dev .step5{display:none}.dev .step5.on{display:block;animation:pin .4s var(--ease) both}
+.dev .prog5{display:flex;gap:4px;margin:0 0 16px}.dev .prog5 i{flex:1;height:4px;border-radius:4px;background:#ece5d9;transition:background .3s}.dev .prog5 i.on{background:var(--brand)}
+.dev input[type=range]::-webkit-slider-runnable-track{background:#d9d1c4}
+.dev input[type=range]::-webkit-slider-thumb{border-color:var(--brand)}
+.dev .tick5{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:10px 0;border-top:1px solid #ece5d9}
+.dev .tick5 .dot{width:22px;height:22px;border-radius:50%;border:2px solid #d9d1c4;margin-top:1px;transition:all .25s}
+.dev .tick5.done .dot{background:var(--brand);border-color:var(--brand);box-shadow:inset 0 0 0 4px #fff}
+.dev .toast5{font-size:14px;color:#6b645a;min-height:20px;margin:10px 0 0}
+.dev svg{display:block}
+.legend5{font-family:var(--mono);font-size:14px;color:var(--muted);margin:10px 0 0;max-width:380px}
+.split5{display:grid;gap:24px}
+@media(min-width:960px){.split5{grid-template-columns:1fr 1fr;gap:56px}}
+.split5>*{min-width:0}
+
+.dev.nlx{--brand:#1E3A8A}
+.nl-t{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #ece5d9}
+.nl-t .dot{width:22px;height:22px;border-radius:50%;border:2px solid #d9d1c4}
+.nl-t.done .dot{background:#1E3A8A;border-color:#1E3A8A;box-shadow:inset 0 0 0 4px #fff}
+.nl-t b{display:block;font-size:15px}.nl-t small{font-size:14px;color:#6b645a}
+.nl-t.done small{color:#1d6b3a}
+.nlx .b5[disabled]{opacity:.45;cursor:default}
+.nl-lock{font-weight:600;color:#1E3A8A}
+.nl-res p{display:flex;justify-content:space-between;margin:0;padding:7px 0;border-top:1px solid #ece5d9;font-size:14px}
+.nl-res span{color:#6b645a}
+.nlx .big5{color:#1E3A8A}
+.nl-ag p{display:flex;justify-content:space-between;margin:0;padding:7px 0;border-top:1px solid #ece5d9;font-size:14px}
+.nl-ag .bad{color:#9a3412;font-weight:650}
+.nl-ph{height:90px;border-radius:12px;background:repeating-linear-gradient(135deg,#d9d1c4 0 2px,#f3eee7 2px 12px);display:flex;align-items:center;justify-content:center;font-size:14px;color:#3a352e;margin:8px 0}
+</style></head>
+<body>
+<header class="top"><a href="/">Jatin Bhatt</a><span>for NorthLadder</span></header>
+<main>
+<section class="hero4">
+<div class="h4txt">
+<p class="kicker">For Ayushi · a concept by Jatin Bhatt</p>
+<h1 class="h4">NorthLadder, with <em>a price that holds</em> at the door.</h1>
+<p class="h4sub">The consumer trade-in flow your partners run, redesigned so the phone checks itself in sixty seconds before the quote. The agent at the door confirms the check instead of re-grading from scratch.</p>
+<ul class="toc"><li><a href="#saw"><b>01</b>What I saw</a></li><li><a href="#lever2"><b>02</b>The bold one</a></li><li><a href="#plan"><b>03</b>First 90 days</a></li><li><a href="#proof"><b>04</b>Why me</a></li></ul>
+</div>
+<div class="stage">
+<div class="hseg" role="group" aria-label="Compare with today"><button data-p="old" aria-pressed="false">Trade-in today</button><button data-p="new" aria-pressed="true">Redesigned</button></div>
+<div class="panel" id="pNew"><div class="dev nlx" aria-label="Trade-in self-check, interactive">
+<div class="bar5"><b>Sell your phone</b><span class="cap">concept</span></div>
+<div class="prog5"><i class="on"></i><i></i><i></i></div>
+<div class="step5 on" data-s="0">
+<h3>Let your phone check itself.</h3>
+<p class="mut">Sixty seconds, on the phone you’re selling. The price it gives you is the price at the door.</p>
+<div id="nlC"></div>
+<button class="b5" id="nlG1" data-go="1" disabled>Get my locked price</button>
+</div>
+<div class="step5" data-s="1">
+<p class="mut" style="margin:0">iPhone 13 · 128 GB · checked just now</p>
+<p class="big5" id="nlP">AED 1,050</p>
+<p class="nl-lock">Locked for 7 days. Holds at the door if the agent sees the same phone.</p>
+<div class="nl-res" id="nlR"></div>
+<button class="b5" data-go="2">Book pick-up</button>
+</div>
+<div class="step5" data-s="2">
+<h3>At your door, Thursday 6 to 8 pm.</h3>
+<div class="card5"><p style="margin:0 0 4px"><b>The agent scans your check code</b></p><p class="mut" style="margin:0">They confirm the same four results, so there’s no new grading and no haggling.</p></div>
+<div class="tick5"><span class="dot"></span><div><b>Factory reset</b><p class="mut" style="margin:0">We’ll remind you the evening before.</p></div></div>
+<button class="b5 ghost" id="nlRe">Start again</button>
+</div>
+</div>
+<p class="legend5">Example device and price. Doorstep evaluation, factory reset and dealer bids are from the noon and Amazon programmes powered by NorthLadder. The self-check is my proposal.</p></div>
+<div class="panel today" id="pOld" hidden><img src="today.jpg" alt="noon trade-in programme powered by NorthLadder on a phone today, 29 November 2026" width="390" height="844" decoding="async"><p class="note">Today, on the noon programme: an instant quote from the customer’s own description, then the final price agreed at the doorstep after the agent’s evaluation.</p></div>
+<details class="how"><summary>How it works, and where the numbers come from</summary><h2>Move the evaluation before the quote.</h2>
+<p>Today the customer describes their phone, gets a quote, and finds out the real price at the door, when the agent evaluates it. If the agent sees a worse condition, the price drops in front of the customer, and either the sale is lost or the customer feels cheated. Neither is good for the partner whose brand is on the page.</p>
+<p>A phone can test most of what an agent checks: the screen, the buttons, the cameras, battery health. Run that before the quote and the price is based on evidence, so it can be locked. At the door, the agent confirms a check code instead of re-grading, and the price the customer saw is the price they get.</p>
+<p class="note">Instant quote, home pick-up, doorstep evaluation, the mandatory factory reset and pricing from dealer bids are from noon.northladder.net and amazon.northladder.net, read 29 Nov 2026. The self-check and locked price are my proposal.</p></details>
+</div>
+</section>
+<svg class="pen" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 120 5, 240 11, 380 8 S 640 6, 760 9 S 920 7, 998 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+<section class="ch" id="saw"><div class="ch-head"><p class="ch-num">01 · What I saw</p><h2>The real price arrives at the door.</h2></div><div class="ev"><div class="shot"><img src="ev-nl-how.jpg" alt="noon trade-in How it works with doorstep evaluation and final price quote circled in red" width="390" height="844" loading="lazy" decoding="async"><div><p class="label">noon.northladder.net, phone, 29 Nov</p><ol class="marks"><li><span aria-hidden="true">1</span><p><i>Get your device evaluated at your door step by our home agent.</i> The grading happens after the customer has decided to sell.</p></li><li><span aria-hidden="true">2</span><p><i>Once you agree to the final price quote.</i> The quote the customer saw online can change at the door.</p></li></ol></div></div></div>
+<p class="callout">A trade-in loses the customer at the moment the price changes. Make sure it never changes.</p></section>
+<svg class="pen" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 120 5, 240 11, 380 8 S 640 6, 760 9 S 920 7, 998 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+<section class="ch" id="lever2"><div class="ch-head"><p class="ch-num">02 · The bold one</p><h2>Give the agent a confirmation, not a negotiation.</h2></div><div class="lever2">
+<div class="dev nlx" aria-label="Agent doorstep view, interactive">
+<div class="bar5"><b>Agent · pick-up 4471</b><span class="cap">concept</span></div>
+<div class="row5" id="nlA"><button class="c5" aria-pressed="true" data-a="0">Matches</button><button class="c5" aria-pressed="false" data-a="1">Back glass cracked</button></div>
+<div id="nlAg"></div>
+</div>
+<div>
+<span class="tag">Lever two · the bold one</span>
+<h2>When it matches, pay. When it doesn’t, show why.</h2>
+<p>The agent scans the check code and sees the four results the customer saw. If the phone matches, they pay the locked price in under a minute.</p>
+<p>If something wasn’t testable, like cracked back glass, the new price arrives with a photo and the exact reason, and the customer can still say no. Fewer surprises, fewer failed pick-ups, and a cleaner record for the dealers bidding on the device.</p>
+<p class="note">Example pick-up and price difference. Tap the two cases.</p>
+</div>
+</div></section>
+<svg class="pen" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 120 5, 240 11, 380 8 S 640 6, 760 9 S 920 7, 998 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+<section class="ch" id="plan"><div class="ch-head"><p class="ch-num">03 · My first 90 days</p><h2>What I’d do as your PM.</h2></div><div class="days"><div class="day"><h3>Days 1 to 30</h3><p class="big2">Measure the doorstep.</p><ul><li>Share of pick-ups where the price changes at the door</li><li>Cancellations at the door, by reason</li><li>Quote to completed trade-in, by partner</li><li>Ride along with agents on 10 pick-ups</li></ul></div><div class="day"><h3>Days 31 to 60</h3><p class="big2">Check before the quote.</p><ul><li>Self-check for screen, buttons, cameras, battery</li><li>Locked price with a check code</li><li>Agent app confirms the check</li></ul></div><div class="day"><h3>Days 61 to 90</h3><p class="big2">Use the data upstream.</p><ul><li>Dealer bids informed by self-check results</li><li>Partner dashboard: completion and price-change rate</li><li>Self-check for laptops and tablets</li></ul></div></div>
+<p class="label" style="margin-top:48px">Experiment backlog, in the order I’d run them</p>
+<div class="bl"><div class="bl-head" aria-hidden="true"><span>#</span><span>If we change this, I expect this, because</span><span>Measured by</span><span>Ship it if</span></div><div class="bl-row"><span class="id">N1</span><p><span class="k">Hypothesis</span>If the quote follows a self-check, fewer prices change at the door, because the grade is based on evidence.</p><p><span class="k">Measured by</span>Pick-ups with a price change</p><p><span class="k">Ship it if</span>−50% relative</p></div><div class="bl-row"><span class="id">N2</span><p><span class="k">Hypothesis</span>If the price is locked, more quotes become completed trade-ins, because customers trust it.</p><p><span class="k">Measured by</span>Quote to completed</p><p><span class="k">Ship it if</span>+10 points</p></div><div class="bl-row"><span class="id">N3</span><p><span class="k">Hypothesis</span>If the agent confirms a check code, pick-ups are faster.</p><p><span class="k">Measured by</span>Median time at the door</p><p><span class="k">Ship it if</span>−40% relative</p></div><div class="bl-row"><span class="id">N4</span><p><span class="k">Hypothesis</span>If dealers see self-check results, bids rise, because uncertainty about condition falls.</p><p><span class="k">Measured by</span>Average winning bid per device</p><p><span class="k">Ship it if</span>+5% relative</p></div></div>
+<p class="note" style="margin-top:16px">All proposals. The bars are starting guesses; I’d reset each one against your real baseline in week one, before anything ships.</p></section>
+<svg class="pen" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 120 5, 240 11, 380 8 S 640 6, 760 9 S 920 7, 998 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+<section class="ch" id="proof"><div class="ch-head"><p class="ch-num">04 · Why me</p><h2>I’ve moved these numbers before.</h2><p class="lede">The core of my last job: find what a new user does in their first days, then change the product so more of them do it.</p></div><div class="proof" id="proofgrid"><div class="pf"><p class="n">69<i>→</i>80%</p><p class="l">Activation, with the product team</p></div><div class="pf"><p class="n"><i>−</i>17%</p><p class="l">90-day churn</p></div><div class="pf"><p class="n">3.5M<i>+</i></p><p class="l">Users on the app</p></div><div class="pf"><p class="n">20<i>→</i>22.2%</p><p class="l">DAU/MAU, up 11%</p></div><div class="pf"><p class="n">3.2<i>→</i>3.6</p><p class="l">Sessions per user, 180-day view</p></div><div class="pf"><p class="n"><i>+</i>21%</p><p class="l">In-app sharing after streak cards</p></div><div class="pf"><p class="n">11,000<i>+</i></p><p class="l">User testimonials, built into a research base</p></div><div class="pf"><p class="n">2<i>×</i></p><p class="l">Registrations at 60% lower CPA, Isha Insight</p></div></div>
+<p class="note" style="margin-top:16px">Miracle of Mind, Nov 2025 to Jul 2026, where I was Head of Growth and ran a pod across marketing, product, analytics and engineering. These are my numbers from my CV, not a forecast for you.</p>
+<p class="label" style="margin-top:48px">Things I’ve built and shipped myself, with AI coding agents</p>
+<div class="vault"><a href="/vault/mehfil-ghazal/"><span>Mehfil<small>A ghazal player with a live listen-together link</small></span></a><a href="/after-dark/"><span>Afterdark<small>What to watch tonight, 1.3M IMDb titles ranked in the browser</small></span></a><a href="/vault/product-youtube/"><span>The Product YouTube<small>252 vetted product talks, built into playlists</small></span></a><a href="/vault/the-humbler/"><span>The Humbler<small>Your “original” idea, traced to the oldest text that said it</small></span></a></div></section>
+<svg class="pen" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 120 5, 240 11, 380 8 S 640 6, 760 9 S 920 7, 998 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+<section class="cta"><p class="label" style="color:#B9AE9C">Ayushi, the ask</p><h2>15 minutes, and I’ll walk you through it.</h2>
+<p>If any of this is wrong, I’d like to know which part. If some of it is right, I’d like to build it with you.</p>
+<a class="btn" href="mailto:hello@jatinbhatt.me?subject=NorthLadder%3A%2015%20minutes">Write to Jatin</a>
+<p class="note" style="margin-top:24px">Or reply to my email. hello@jatinbhatt.me</p></section>
+
+</main>
+<footer>
+<p>Jatin Bhatt</p>
+<div class="foot-links"><a href="/">jatinbhatt.me</a><a href="mailto:hello@jatinbhatt.me">hello@jatinbhatt.me</a></div>
+<p class="note">Screenshots and facts about NorthLadder come from its public site, app listing and reviews, read on 28 and 29 November 2026. Red marks are mine. Anything marked example or proposal is mine, not yours. I have none of your data.</p>
+</footer>
+<script>
+(function(){
+const D=document.querySelector("#pNew .dev.nlx");if(!D)return;
+const T=[["Screen","Tap every tile","No dead areas"],["Buttons","Press volume and side","All respond"],["Cameras","Take two photos","Front and back clear"],["Battery","Read from Settings","Health 86%"]];let n=0;
+document.getElementById("nlC").innerHTML=T.map((t,i)=>'<div class="nl-t" id="nlt'+i+'"><span class="dot"></span><div><b>'+t[0]+'</b><small>'+t[1]+'</small></div><button class="c5" data-c="'+i+'">Run</button></div>').join("");
+const prog=D.querySelectorAll(".prog5 i");
+function go(x){D.querySelectorAll(".step5").forEach(s=>s.classList.toggle("on",+s.dataset.s==x));prog.forEach((p,i)=>p.classList.toggle("on",i<=x))}
+D.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
+ if(b.dataset.c){const i=+b.dataset.c,r=document.getElementById("nlt"+i);b.textContent="Checking";setTimeout(()=>{r.classList.add("done");r.querySelector("small").textContent=T[i][2];b.remove();n++;if(n==4)document.getElementById("nlG1").disabled=false},450)}
+ if(b.dataset.go){if(b.dataset.go=="1")document.getElementById("nlR").innerHTML=T.map(t=>"<p><span>"+t[0]+"</span><b>"+t[2]+"</b></p>").join("")+'<p><span>Check code</span><b>NL-7Q4K</b></p>';go(+b.dataset.go)}
+ if(b.id=="nlRe"){n=0;go(0);document.getElementById("nlC").innerHTML=T.map((t,i)=>'<div class="nl-t" id="nlt'+i+'"><span class="dot"></span><div><b>'+t[0]+'</b><small>'+t[1]+'</small></div><button class="c5" data-c="'+i+'">Run</button></div>').join("");document.getElementById("nlG1").disabled=true}});
+const A=document.getElementById("nlA");if(!A)return;
+const V=['<div class="nl-ag"><p><span>Screen</span><b>Matches</b></p><p><span>Buttons</span><b>Matches</b></p><p><span>Cameras</span><b>Matches</b></p><p><span>Battery 86%</span><b>Matches</b></p></div><p class="big5" style="font-size:30px;margin-top:10px">Pay AED 1,050</p><p class="mut">Locked price. Time at the door: about a minute.</p>',
+'<div class="nl-ag"><p><span>Four checks</span><b>Match</b></p><p><span>Back glass</span><b class="bad">Cracked, not testable by phone</b></p></div><div class="nl-ph" role="img" aria-label="Photo of the back glass">Photo of the crack, shared with the customer</div><p class="big5" style="font-size:30px">New price AED 820</p><p class="mut">The customer sees the photo and the reason, and can still say no.</p>'];
+function a(i){document.getElementById("nlAg").innerHTML=V[i]}
+A.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;A.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));a(+b.dataset.a)});a(0);
+})();
+
+(function(){const g=document.querySelector(".hseg");if(!g)return;g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const n=b.dataset.p=="new";document.getElementById("pNew").hidden=!n;document.getElementById("pOld").hidden=n;g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))})})();
+
+(function(){var p=document.getElementById("proofgrid");if(!p)return;if(!("IntersectionObserver" in window)){p.classList.add("in");return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){p.classList.add("in");o.disconnect()}},{threshold:.2});o.observe(p)})();
+</script>
+</body></html>
