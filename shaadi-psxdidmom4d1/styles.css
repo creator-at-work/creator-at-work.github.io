@@ -386,8 +386,24 @@ a:hover { color: var(--ink); }
 }
 
 .area {
-  margin: 0 0 16px;
+  margin: 0 0 8px;
   color: var(--ink-2);
+}
+
+.address {
+  margin: 0 0 8px;
+  color: var(--ink-2);
+  max-width: 36em;
+}
+
+.place-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 24px;
+  margin: 0 0 16px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .meta {
@@ -419,6 +435,8 @@ a:hover { color: var(--ink); }
 
 .line-label::after { content: " "; }
 
+.call-link,
+.map-link,
 .menu-link {
   display: inline-flex;
   align-items: center;

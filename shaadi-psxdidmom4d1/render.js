@@ -52,6 +52,15 @@
     }
   }
 
+  function telHref(phone) {
+    if (phone == null) return null;
+    const compact = String(phone).replace(/[^\d+]/g, "").replace(/(?!^)\+/g, "");
+    if (/^\+91[6-9]\d{9}$/.test(compact)) return compact;
+    if (/^91[6-9]\d{9}$/.test(compact)) return "+" + compact;
+    if (/^[6-9]\d{9}$/.test(compact)) return "+91" + compact;
+    return null;
+  }
+
   function el(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -205,6 +214,34 @@
     const area = textOrHide(resort.area);
     if (area) item.appendChild(el("p", "area", area));
 
+    const address = textOrHide(resort.address);
+    if (address && address !== area) {
+      item.appendChild(el("p", "address", address));
+    }
+
+    const actions = el("div", "place-actions");
+    const href = telHref(resort.phone);
+    if (href) {
+      const call = el("a", "call-link", String(resort.phone).trim());
+      call.href = "tel:" + href;
+      actions.appendChild(call);
+    }
+    if (isHttpUrl(resort.mapUrl)) {
+      const map = el("a", "map-link", "Map");
+      map.href = resort.mapUrl;
+      map.target = "_blank";
+      map.rel = "noopener noreferrer";
+      actions.appendChild(map);
+    }
+    if (isHttpUrl(resort.menuUrl)) {
+      const link = el("a", "menu-link", scrub(resort.menuLabel) || "Wedding page");
+      link.href = resort.menuUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      actions.appendChild(link);
+    }
+    if (actions.children.length) item.appendChild(actions);
+
     const meta = el("dl", "meta");
     [
       factRow("Rooms", resort.rooms),
@@ -216,14 +253,6 @@
       if (row) meta.appendChild(row);
     });
     if (meta.children.length) item.appendChild(meta);
-
-    if (isHttpUrl(resort.menuUrl)) {
-      const link = el("a", "menu-link", scrub(resort.menuLabel) || "Wedding page");
-      link.href = resort.menuUrl;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      item.appendChild(link);
-    }
 
     return item;
   }
@@ -291,7 +320,7 @@
     app.appendChild(el(
       "p",
       "footer-note",
-      "Vendor phone numbers and contact names are kept off this page."
+      "Official resort numbers only. Staff names are kept off this page."
     ));
   }
 
