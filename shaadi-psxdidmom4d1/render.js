@@ -336,13 +336,23 @@
   var ASK = "Ask Jatin for the family link";
 
   function readAndStoreToken() {
-    var params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
-    var fromHash = params.get("t");
-    if (fromHash) {
-      try { localStorage.setItem(TOKEN_KEY, fromHash); } catch (err) {}
-      history.replaceState(null, "", window.location.pathname + window.location.search);
-      return fromHash;
+    var hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    var queryParams = new URLSearchParams(window.location.search);
+    var fromUrl = queryParams.get("k") || hashParams.get("t") || "";
+    if (fromUrl) {
+      try { localStorage.setItem(TOKEN_KEY, fromUrl); } catch (err) {}
     }
+    var stripQuery = queryParams.has("k");
+    var stripHash = hashParams.has("t");
+    if (stripQuery || stripHash) {
+      if (stripQuery) queryParams.delete("k");
+      if (stripHash) hashParams.delete("t");
+      var search = queryParams.toString();
+      var hash = hashParams.toString();
+      var url = window.location.pathname + (search ? "?" + search : "") + (hash ? "#" + hash : "");
+      history.replaceState(null, "", url);
+    }
+    if (fromUrl) return fromUrl;
     try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (err) { return ""; }
   }
 
